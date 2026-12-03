@@ -56,10 +56,12 @@ export function ArchitectureReviewFindingsSection({
   const [prevFindings, setPrevFindings] = useState(findings)
   const [copied, setCopied] = useState(false)
   const [sendMenuOpen, setSendMenuOpen] = useState(false)
+  const [singleSendFindingId, setSingleSendFindingId] = useState<string | null>(null)
 
   if (prevFindings !== findings) {
     setPrevFindings(findings)
     setDeselectedIds(new Set())
+    setSingleSendFindingId(null)
   }
 
   const selectedFindings = useMemo(
@@ -67,15 +69,17 @@ export function ArchitectureReviewFindingsSection({
     [deselectedIds, findings]
   )
 
+  const promptOptions = useMemo(
+    () => buildFindingsPromptOptions(t, summary, scope),
+    [scope, summary, t]
+  )
+
   const promptText = useMemo(
     () =>
       selectedFindings.length > 0
-        ? formatArchitectureFindingsPrompt(
-            selectedFindings,
-            buildFindingsPromptOptions(t, summary, scope)
-          )
+        ? formatArchitectureFindingsPrompt(selectedFindings, promptOptions)
         : '',
-    [scope, selectedFindings, summary, t]
+    [promptOptions, selectedFindings]
   )
 
   const toggleFinding = (id: string): void => {
@@ -192,12 +196,46 @@ export function ArchitectureReviewFindingsSection({
                   aria-label={finding.title}
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge variant={SEVERITY_VARIANT[finding.severity]}>
-                      {riskLabel(t, finding.severity)}
-                    </Badge>
-                    <Badge variant="outline">{findingCategoryLabel(t, finding.category)}</Badge>
-                    <span className="text-xs font-medium text-foreground">{finding.title}</span>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge variant={SEVERITY_VARIANT[finding.severity]}>
+                        {riskLabel(t, finding.severity)}
+                      </Badge>
+                      <Badge variant="outline">{findingCategoryLabel(t, finding.category)}</Badge>
+                      <span className="text-xs font-medium text-foreground">{finding.title}</span>
+                    </div>
+                    <DropdownMenu
+                      open={singleSendFindingId === finding.id}
+                      onOpenChange={(open) => setSingleSendFindingId(open ? finding.id : null)}
+                    >
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          type="button"
+                          variant="ghost-muted"
+                          size="icon-xs"
+                          aria-label={t(
+                            'architectureReview.findings.sendSingleToAgent',
+                            'Send this finding to agent'
+                          )}
+                          title={t(
+                            'architectureReview.findings.sendSingleToAgent',
+                            'Send this finding to agent'
+                          )}
+                        >
+                          <Send className="size-3" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="min-w-60">
+                        {singleSendFindingId === finding.id && (
+                          <ReviewNotesSendMenuContent
+                            worktreeId={worktreeId}
+                            groupId={activeGroupId}
+                            prompt={formatArchitectureFindingsPrompt([finding], promptOptions)}
+                            onPromptDelivered={() => setSingleSendFindingId(null)}
+                          />
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                   <p className="mt-1.5 text-xs text-muted-foreground">{finding.detail}</p>
                   {finding.suggestion && (

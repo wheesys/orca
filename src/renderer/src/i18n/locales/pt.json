@@ -32111,7 +32111,8 @@
       "empty": "Nenhuma descoberta arquitetural relatada para essas alterações.",
       "selectedCount": "{{selected}} de {{total}} selecionados",
       "copy": "Copiar",
-      "sendToAgent": "Enviar ao agente"
+      "sendToAgent": "Enviar ao agente",
+      "sendSingleToAgent": "Enviar somente este item ao agente"
     },
     "flows": {
       "loading": "Analisando fluxos de execução e integração downstream...",
@@ -32197,11 +32198,11 @@
       "security": "Segurança"
     },
     "prompt": {
-      "intro": "Resolva os seguintes pontos da revisão de arquitetura nas alterações atuais do workspace:",
+      "intro": "Investigue e verifique primeiro os seguintes apontamentos da revisão arquitetural. NÃO modifique nenhum código diretamente — confirme se o problema é real, analise a causa raiz e o impacto e apresente suas conclusões e plano antes de alterar o código:",
       "context": "Contexto",
       "general": "geral",
       "suggestion": "Sugestão",
-      "globalIntro": "Resolva os seguintes apontamentos da revisão arquitetural completa do repositório:"
+      "globalIntro": "Investigue e verifique primeiro os seguintes apontamentos da revisão arquitetural completa do repositório. NÃO modifique nenhum código diretamente — confirme se o problema é real, analise a causa raiz e o impacto e apresente suas conclusões e plano antes de alterar o código:"
     },
     "mode": {
       "workspace": "Espaço de trabalho",

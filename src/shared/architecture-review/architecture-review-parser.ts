@@ -158,6 +158,13 @@ function normalizeRelativeFilePath(
   return normalized.startsWith('/') ? undefined : normalized
 }
 
+const GIT_UNTRACKED_FINDING_RE =
+  /(?:(?:git|file|files|change|changes|worktree|working\s+tree)\b[^.\n]{0,40}\buntracked\b|\buntracked\b[^.\n]{0,40}\b(?:git|file|files|commit|stage|staged|repo|repository)\b|\bgit\s+add\b|not\s+tracked\s+by\s+git|未追踪文件|未跟踪文件|git\s*未追踪|git\s*未跟踪|未被\s*git\s*(?:追踪|跟踪)|未加入\s*git|文件(?:处于|为)?未(?:追踪|跟踪))/i
+
+function isGitTrackingNoiseFinding(title: string, detail: string): boolean {
+  return GIT_UNTRACKED_FINDING_RE.test(title) || GIT_UNTRACKED_FINDING_RE.test(detail)
+}
+
 export function parseArchitectureReviewOutput(
   rawOutput: string,
   knownFiles?: ReadonlySet<string>
@@ -216,16 +223,18 @@ export function parseArchitectureReviewOutput(
     })
     .filter((note): note is ArchitectureReviewImpactNote => note !== null)
 
-  const findings: ArchitectureReviewFinding[] = validated.findings.map((finding, index) => ({
-    id: finding.id?.trim() || `finding-${index + 1}`,
-    severity: finding.severity,
-    category: finding.category,
-    title: finding.title.trim(),
-    detail: finding.detail.trim(),
-    file: normalizeRelativeFilePath(finding.file, knownFiles),
-    line: finding.line,
-    ...(finding.suggestion?.trim() ? { suggestion: finding.suggestion.trim() } : {})
-  }))
+  const findings: ArchitectureReviewFinding[] = validated.findings
+    .filter((finding) => !isGitTrackingNoiseFinding(finding.title, finding.detail))
+    .map((finding, index) => ({
+      id: finding.id?.trim() || `finding-${index + 1}`,
+      severity: finding.severity,
+      category: finding.category,
+      title: finding.title.trim(),
+      detail: finding.detail.trim(),
+      file: normalizeRelativeFilePath(finding.file, knownFiles),
+      line: finding.line,
+      ...(finding.suggestion?.trim() ? { suggestion: finding.suggestion.trim() } : {})
+    }))
 
   const conclusion: ArchitectureReviewConclusion | undefined = validated.conclusion
     ? {

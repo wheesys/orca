@@ -31689,7 +31689,8 @@
       "empty": "No se informaron hallazgos de arquitectura para estos cambios.",
       "selectedCount": "{{selected}} de {{total}} seleccionados",
       "copy": "Copiar",
-      "sendToAgent": "Enviar al agente"
+      "sendToAgent": "Enviar al agente",
+      "sendSingleToAgent": "Enviar solo este hallazgo al agente"
     },
     "flows": {
       "loading": "Analizando flujos de ejecución e integración descendente...",
@@ -31775,11 +31776,11 @@
       "security": "Seguridad"
     },
     "prompt": {
-      "intro": "Por favor, aborda los siguientes hallazgos de revisión de arquitectura en los cambios actuales:",
+      "intro": "Investiga y verifica primero los siguientes hallazgos de revisión arquitectónica. NO modifiques ningún código directamente: confirma si cada problema es real, analiza la causa raíz y el impacto, e informa tus hallazgos y plan antes de hacer cambios:",
       "context": "Contexto",
       "general": "general",
       "suggestion": "Sugerencia",
-      "globalIntro": "Aborda los siguientes hallazgos de la revisión arquitectónica de todo el repositorio:"
+      "globalIntro": "Investiga y verifica primero los siguientes hallazgos de revisión arquitectónica de todo el repositorio. NO modifiques ningún código directamente: confirma si cada problema es real, analiza la causa raíz y el impacto, e informa tus hallazgos y plan antes de hacer cambios:"
     },
     "mode": {
       "workspace": "Espacio de trabajo",

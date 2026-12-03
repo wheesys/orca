@@ -57,7 +57,10 @@ export type FocusedFileMapData = {
   hiddenDownstreamCount: number
 }
 
-function isInternalImport(kind: 'relative' | 'package' | 'alias', target: string): boolean {
+export function isBusinessCodeImport(
+  kind: 'relative' | 'package' | 'alias',
+  target: string
+): boolean {
   return (
     kind === 'relative' || kind === 'alias' || target.startsWith('@/') || target.startsWith('~/')
   )
@@ -110,7 +113,7 @@ export function buildArchitectureImpactMap(
   let totalUpstreamEdges = 0
 
   for (const edge of snapshot.upstreamEdges) {
-    if (!isInternalImport(edge.kind, edge.target)) {
+    if (!isBusinessCodeImport(edge.kind, edge.target)) {
       continue
     }
     const targetPath = edge.resolvedPath ?? edge.target
@@ -231,12 +234,11 @@ export function buildFocusedFileMap(
     return null
   }
 
-  const internalUpstream: { label: string; resolvedPath?: string }[] = []
-  const fallbackUpstream: { label: string; resolvedPath?: string }[] = []
+  const upstreamList: { label: string; resolvedPath?: string }[] = []
   const seenUp = new Set<string>()
 
   for (const edge of snapshot.upstreamEdges) {
-    if (edge.fromFile !== focusedFilePath) {
+    if (edge.fromFile !== focusedFilePath || !isBusinessCodeImport(edge.kind, edge.target)) {
       continue
     }
     const label = edge.resolvedPath ?? edge.target
@@ -245,15 +247,10 @@ export function buildFocusedFileMap(
     }
     seenUp.add(label)
     const entry = edge.resolvedPath ? { label, resolvedPath: edge.resolvedPath } : { label }
-    if (isInternalImport(edge.kind, edge.target)) {
-      internalUpstream.push(entry)
-    } else {
-      fallbackUpstream.push(entry)
-    }
+    upstreamList.push(entry)
   }
 
-  const allUpstream = internalUpstream.length > 0 ? internalUpstream : fallbackUpstream
-  const upstream = allUpstream.slice(0, MAX_FOCUS_ITEMS)
+  const upstream = upstreamList.slice(0, MAX_FOCUS_ITEMS)
 
   const allDownstream: { file: string; line: number; matchedText: string }[] = []
   const seenDown = new Set<string>()
@@ -273,7 +270,7 @@ export function buildFocusedFileMap(
   return {
     focused,
     upstream,
-    hiddenUpstreamCount: Math.max(0, allUpstream.length - upstream.length),
+    hiddenUpstreamCount: Math.max(0, upstreamList.length - upstream.length),
     downstream,
     hiddenDownstreamCount: Math.max(0, allDownstream.length - downstream.length)
   }

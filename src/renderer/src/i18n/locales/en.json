@@ -32268,7 +32268,8 @@
       "empty": "No architectural findings reported for these changes.",
       "selectedCount": "{{selected}} of {{total}} selected",
       "copy": "Copy",
-      "sendToAgent": "Send to agent"
+      "sendToAgent": "Send to agent",
+      "sendSingleToAgent": "Send this finding to agent"
     },
     "flows": {
       "loading": "Analyzing execution flows and downstream integration...",
@@ -32354,11 +32355,11 @@
       "security": "Security"
     },
     "prompt": {
-      "intro": "Please address the following architecture review findings on the current workspace changes:",
+      "intro": "Please investigate the following architecture review findings first. Do NOT modify any code directly—verify whether each issue is real, analyze the root cause and impact, and report your findings and proposed plan before making any changes:",
       "context": "Context",
       "general": "general",
       "suggestion": "Suggestion",
-      "globalIntro": "Please address the following whole-repository architecture review findings:"
+      "globalIntro": "Please investigate the following whole-repository architecture review findings first. Do NOT modify any code directly—verify whether each issue is real, analyze the root cause and impact, and report your findings and proposed plan before making any changes:"
     },
     "mode": {
       "workspace": "Workspace",

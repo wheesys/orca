@@ -1,5 +1,6 @@
 import { truncateDiffForPrompt } from '../source-control/ai/generation/commit-message-prompt'
 import { buildGlobalScanPromptSections } from './architecture-review-global-prompt'
+import { isBusinessCodeImport } from './architecture-review-map'
 import type {
   ArchitectureReviewFinding,
   ArchitectureReviewFindingCategory,
@@ -48,10 +49,11 @@ export function buildArchitectureReviewPrompt(
 ): string {
   const targetLanguage = describeTargetLanguage(language)
   const changedLines = snapshot.changedFiles.map(
-    (f) => `- [${f.status}] ${f.path} (+${f.additions}/-${f.deletions}, area=${f.area})`
+    (f) => `- [${f.status}] ${f.path} (+${f.additions}/-${f.deletions})`
   )
 
   const upstreamLines = snapshot.upstreamEdges
+    .filter((edge) => isBusinessCodeImport(edge.kind, edge.target))
     .slice(0, 35)
     .map((edge) => `- ${edge.fromFile} -> ${edge.resolvedPath ?? edge.target} (${edge.kind})`)
 
@@ -190,6 +192,7 @@ export function buildArchitectureReviewPrompt(
     '- `category` in findings must be one of: "architecture", "data-flow", "compatibility", "performance", "missing-update", "security".',
     '- Always cite real relative file paths and positive integer line numbers grounded in the context/diff below; omit `file`/`line` if unsure rather than inventing them.',
     '- Keep flows focused on the actual newly added or changed execution paths (3 to 8 nodes per flow).',
+    '- Do NOT report findings about Git working-tree or tracking status (such as untracked files, unstaged/uncommitted changes, or reminders to run git add / git commit); focus strictly on code architecture, contracts, data flow, bugs, performance, and security.',
     '',
     ...branchContextLines,
     '',
@@ -215,7 +218,7 @@ export function formatArchitectureFindingsPrompt(
     typeof optionsOrSummary === 'string' ? { summary: optionsOrSummary } : (optionsOrSummary ?? {})
   const blocks: string[] = [
     options.intro ??
-      'Please address the following architecture review findings on the current workspace changes:'
+      'Please investigate the following architecture review findings first. Do NOT modify any code directly—verify whether each issue is real, analyze the root cause and impact, and report your findings and proposed plan before making any changes:'
   ]
   if (options.summary?.trim()) {
     blocks.push('', `${options.contextLabel ?? 'Context'}: ${options.summary.trim()}`)

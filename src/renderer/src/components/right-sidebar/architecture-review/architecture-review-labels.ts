@@ -112,11 +112,11 @@ export function buildFindingsPromptOptions(
       scope === 'global'
         ? t(
             'architectureReview.prompt.globalIntro',
-            'Please address the following whole-repository architecture review findings:'
+            'Please investigate the following whole-repository architecture review findings first. Do NOT modify any code directly—verify whether each issue is real, analyze the root cause and impact, and report your findings and proposed plan before making any changes:'
           )
         : t(
             'architectureReview.prompt.intro',
-            'Please address the following architecture review findings on the current workspace changes:'
+            'Please investigate the following architecture review findings first. Do NOT modify any code directly—verify whether each issue is real, analyze the root cause and impact, and report your findings and proposed plan before making any changes:'
           ),
     contextLabel: t('architectureReview.prompt.context', 'Context'),
     generalLocation: t('architectureReview.prompt.general', 'general'),

@@ -7,7 +7,10 @@ import {
   buildImpactMermaidDiagram
 } from './architecture-review-mermaid'
 import { parseArchitectureReviewOutput } from './architecture-review-parser'
-import { buildArchitectureReviewPrompt } from './architecture-review-prompt'
+import {
+  buildArchitectureReviewPrompt,
+  formatArchitectureFindingsPrompt
+} from './architecture-review-prompt'
 import { extractImportsAndExports } from './import-export-extractor'
 import type { ArchitectureReviewSnapshot } from './architecture-review-types'
 
@@ -80,6 +83,39 @@ describe('parseArchitectureReviewOutput', () => {
 
   it('rejects malformed non-JSON output', () => {
     expect(() => parseArchitectureReviewOutput('Not valid JSON output')).toThrow()
+  })
+
+  it('drops Git untracked-file findings while keeping real architectural findings', () => {
+    const raw = JSON.stringify({
+      summary: 'Mixed findings.',
+      flows: [],
+      impactNotes: [],
+      findings: [
+        {
+          severity: 'medium',
+          category: 'architecture',
+          title: 'Untracked files in Git working tree',
+          detail: 'Run git add to stage untracked file src/new.ts.'
+        },
+        {
+          severity: 'low',
+          category: 'architecture',
+          title: '存在 Git 未追踪文件',
+          detail: '新文件尚未加入 Git 暂存区。'
+        },
+        {
+          severity: 'high',
+          category: 'architecture',
+          title: 'Untracked promise rejection in worker',
+          detail: 'Background worker promise can reject without a catch handler.'
+        }
+      ]
+    })
+
+    const parsed = parseArchitectureReviewOutput(raw)
+    expect(parsed.findings).toHaveLength(1)
+    expect(parsed.findings[0]?.title).toBe('Untracked promise rejection in worker')
+    expect(parsed.findings[0]?.id).toBe('finding-1')
   })
 })
 
@@ -344,5 +380,47 @@ describe('Interactive Architecture Map builders', () => {
       { label: 'src/shared/contracts/api.ts', resolvedPath: 'src/shared/contracts/api.ts' }
     ])
     expect(focusMap?.downstream[0]?.file).toBe('src/renderer/src/components/panel/View.tsx')
+
+    const packageOnlyMap = buildFocusedFileMap(
+      {
+        ...SAMPLE_SNAPSHOT,
+        upstreamEdges: [
+          { fromFile: 'src/main/service/handler.ts', target: 'react', kind: 'package' }
+        ]
+      },
+      'src/main/service/handler.ts'
+    )
+    expect(packageOnlyMap?.upstream).toEqual([])
+  })
+
+  it('filters external packages and untracked noise in prompts and requires investigation first', () => {
+    const reviewPrompt = buildArchitectureReviewPrompt({
+      ...SAMPLE_SNAPSHOT,
+      changedFiles: [
+        {
+          path: 'src/new.ts',
+          status: 'added',
+          area: 'untracked',
+          additions: 5,
+          deletions: 0
+        }
+      ]
+    })
+    expect(reviewPrompt).toContain('shared/contracts/api.ts')
+    expect(reviewPrompt).not.toContain('-> react (package)')
+    expect(reviewPrompt).not.toContain('area=untracked')
+    expect(reviewPrompt).toContain('Do NOT report findings about Git working-tree')
+
+    const sendPrompt = formatArchitectureFindingsPrompt([
+      {
+        id: 'f1',
+        severity: 'high',
+        category: 'architecture',
+        title: 'Race condition',
+        detail: 'Concurrent refresh skips lock.'
+      }
+    ])
+    expect(sendPrompt).toContain('investigate the following architecture review findings first')
+    expect(sendPrompt).toContain('Do NOT modify any code directly')
   })
 })

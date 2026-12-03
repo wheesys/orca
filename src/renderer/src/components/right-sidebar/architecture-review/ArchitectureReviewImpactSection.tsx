@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Crosshair, FileDiff } from 'lucide-react'
+import { isBusinessCodeImport } from '../../../../../shared/architecture-review/architecture-review-map'
 import type {
   ArchitectureReviewFileChange,
   ArchitectureReviewImpactNote,
@@ -9,6 +10,7 @@ import type {
 import { Badge } from '@/components/ui/badge'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { ArchitectureReviewCollapsibleCard } from './ArchitectureReviewCollapsibleCard'
 import { ArchitectureReviewDiagramCard } from './ArchitectureReviewDiagramCard'
 import { fileStatusLabel, riskLabel } from './architecture-review-labels'
 
@@ -37,6 +39,9 @@ export function ArchitectureReviewImpactSection({
   const t = useTranslate()
   const [focusedFile, setFocusedFile] = useState<string | null>(null)
   const [prevSnapshot, setPrevSnapshot] = useState(snapshot)
+  const [changedOpen, setChangedOpen] = useState(false)
+  const [upstreamOpen, setUpstreamOpen] = useState(false)
+  const [downstreamOpen, setDownstreamOpen] = useState(false)
 
   if (prevSnapshot !== snapshot) {
     setPrevSnapshot(snapshot)
@@ -56,6 +61,9 @@ export function ArchitectureReviewImpactSection({
   const uniqueUpstream = useMemo(() => {
     const seen = new Map<string, { label: string; resolvedPath?: string; count: number }>()
     for (const edge of snapshot.upstreamEdges) {
+      if (!isBusinessCodeImport(edge.kind, edge.target)) {
+        continue
+      }
       const key = edge.resolvedPath ?? edge.target
       const existing = seen.get(key)
       if (existing) {
@@ -91,16 +99,13 @@ export function ArchitectureReviewImpactSection({
         onFocusFile={setFocusedFile}
       />
 
-      <div className="rounded-lg border border-border bg-card">
-        <div className="flex items-center justify-between border-b border-border px-3 py-2">
-          <span className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-            <FileDiff className="size-3.5" />
-            {t('architectureReview.impact.changedFiles', 'Changed files')}
-          </span>
-          <span className="text-2xs text-muted-foreground tabular-nums">
-            {snapshot.changedFiles.length}
-          </span>
-        </div>
+      <ArchitectureReviewCollapsibleCard
+        icon={<FileDiff className="size-3.5 shrink-0" />}
+        title={t('architectureReview.impact.changedFiles', 'Changed files')}
+        count={snapshot.changedFiles.length}
+        open={changedOpen}
+        onToggle={() => setChangedOpen((prev) => !prev)}
+      >
         <div className="divide-y divide-border/60">
           {snapshot.changedFiles.map((file) => {
             const note = noteByFile.get(file.path)
@@ -163,18 +168,15 @@ export function ArchitectureReviewImpactSection({
             )
           })}
         </div>
-      </div>
+      </ArchitectureReviewCollapsibleCard>
 
-      <div className="rounded-lg border border-border bg-card">
-        <div className="flex items-center justify-between border-b border-border px-3 py-2">
-          <span className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-            <ArrowUpRight className="size-3.5" />
-            {t('architectureReview.impact.upstream', 'Upstream dependencies')}
-          </span>
-          <span className="text-2xs text-muted-foreground tabular-nums">
-            {uniqueUpstream.length}
-          </span>
-        </div>
+      <ArchitectureReviewCollapsibleCard
+        icon={<ArrowUpRight className="size-3.5 shrink-0" />}
+        title={t('architectureReview.impact.upstream', 'Upstream dependencies')}
+        count={uniqueUpstream.length}
+        open={upstreamOpen}
+        onToggle={() => setUpstreamOpen((prev) => !prev)}
+      >
         {uniqueUpstream.length === 0 ? (
           <p className="px-3 py-2.5 text-xs text-muted-foreground">
             {t('architectureReview.impact.noUpstream', 'No upstream imports detected.')}
@@ -216,18 +218,15 @@ export function ArchitectureReviewImpactSection({
             })}
           </div>
         )}
-      </div>
+      </ArchitectureReviewCollapsibleCard>
 
-      <div className="rounded-lg border border-border bg-card">
-        <div className="flex items-center justify-between border-b border-border px-3 py-2">
-          <span className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
-            <ArrowDownRight className="size-3.5" />
-            {t('architectureReview.impact.downstream', 'Downstream affected')}
-          </span>
-          <span className="text-2xs text-muted-foreground tabular-nums">
-            {downstreamByFile.length}
-          </span>
-        </div>
+      <ArchitectureReviewCollapsibleCard
+        icon={<ArrowDownRight className="size-3.5 shrink-0" />}
+        title={t('architectureReview.impact.downstream', 'Downstream affected')}
+        count={downstreamByFile.length}
+        open={downstreamOpen}
+        onToggle={() => setDownstreamOpen((prev) => !prev)}
+      >
         {downstreamByFile.length === 0 ? (
           <p className="px-3 py-2.5 text-xs text-muted-foreground">
             {t(
@@ -283,7 +282,7 @@ export function ArchitectureReviewImpactSection({
             })}
           </div>
         )}
-      </div>
+      </ArchitectureReviewCollapsibleCard>
     </div>
   )
 }

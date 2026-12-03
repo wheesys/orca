@@ -31679,7 +31679,8 @@
       "empty": "Aucun constat architectural signalé pour ces modifications.",
       "selectedCount": "{{selected}} sur {{total}} sélectionnés",
       "copy": "Copier",
-      "sendToAgent": "Envoyer à l’agent"
+      "sendToAgent": "Envoyer à l’agent",
+      "sendSingleToAgent": "Envoyer uniquement ce point à l'agent"
     },
     "flows": {
       "loading": "Analyse des flux d’exécution et de l’intégration en aval...",
@@ -31765,11 +31766,11 @@
       "security": "Sécurité"
     },
     "prompt": {
-      "intro": "Veuillez traiter les constats de revue d’architecture suivants sur les modifications actuelles :",
+      "intro": "Veuillez d'abord enquêter sur les points de revue d'architecture suivants et les vérifier. Ne modifiez PAS le code directement : vérifiez si chaque problème est réel, analysez la cause racine et l'impact, puis présentez vos conclusions et votre plan avant toute modification :",
       "context": "Contexte",
       "general": "général",
       "suggestion": "Suggestion",
-      "globalIntro": "Veuillez traiter les points suivants issus de la revue d'architecture globale du dépôt :"
+      "globalIntro": "Veuillez d'abord enquêter sur les points suivants de la revue d'architecture globale et les vérifier. Ne modifiez PAS le code directement : vérifiez si chaque problème est réel, analysez la cause racine et l'impact, puis présentez vos conclusions et votre plan avant toute modification :"
     },
     "mode": {
       "workspace": "Espace de travail",

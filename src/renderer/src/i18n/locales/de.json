@@ -31184,7 +31184,8 @@
       "empty": "Keine Architekturbefunde für diese Änderungen gemeldet.",
       "selectedCount": "{{selected}} von {{total}} ausgewählt",
       "copy": "Kopieren",
-      "sendToAgent": "An Agent senden"
+      "sendToAgent": "An Agent senden",
+      "sendSingleToAgent": "Nur diesen Punkt an Agenten senden"
     },
     "flows": {
       "loading": "Ausführungsflüsse und nachgelagerte Integration werden analysiert...",
@@ -31270,11 +31271,11 @@
       "security": "Sicherheit"
     },
     "prompt": {
-      "intro": "Bitte beheben Sie folgende Architektur-Review-Befunde in den aktuellen Arbeitsbereichsänderungen:",
+      "intro": "Bitte untersuchen und verifizieren Sie zuerst die folgenden Architektur-Prüfpunkte. Ändern Sie noch KEINEN Code direkt – prüfen Sie zunächst, ob das Problem real ist, analysieren Sie Ursache sowie Auswirkungen und berichten Sie Ihre Erkenntnisse samt Plan vor jeder Änderung:",
       "context": "Kontext",
       "general": "Allgemein",
       "suggestion": "Vorschlag",
-      "globalIntro": "Bitte beheben Sie die folgenden Erkenntnisse aus der Architekturprüfung des gesamten Repositorys:"
+      "globalIntro": "Bitte untersuchen und verifizieren Sie zuerst die folgenden Architektur-Prüfpunkte des gesamten Repositorys. Ändern Sie noch KEINEN Code direkt – prüfen Sie zunächst, ob das Problem real ist, analysieren Sie Ursache sowie Auswirkungen und berichten Sie Ihre Erkenntnisse samt Plan vor jeder Änderung:"
     },
     "mode": {
       "workspace": "Arbeitsbereich",

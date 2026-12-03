@@ -31606,7 +31606,8 @@
       "empty": "Bu değişiklikler için mimari bulgu bildirilmedi.",
       "selectedCount": "{{total}} öğeden {{selected}} tanesi seçili",
       "copy": "Kopyala",
-      "sendToAgent": "Ajana gönder"
+      "sendToAgent": "Ajana gönder",
+      "sendSingleToAgent": "Yalnızca bu bulguyu ajana gönder"
     },
     "flows": {
       "loading": "Yürütme akışları ve alt sistem entegrasyonu analiz ediliyor...",
@@ -31692,11 +31693,11 @@
       "security": "Güvenlik"
     },
     "prompt": {
-      "intro": "Lütfen mevcut çalışma alanı değişikliklerindeki şu mimari inceleme bulgularını ele alın:",
+      "intro": "Lütfen önce aşağıdaki mimari inceleme bulgularını araştırıp doğrulayın. Doğrudan kod değişikliği YAPMAYIN — sorunun gerçek olup olmadığını doğrulayın, kök neden ile etki alanını analiz edin ve değişiklik yapmadan önce bulgularınız ile önerilen planı raporlayın:",
       "context": "Bağlam",
       "general": "genel",
       "suggestion": "Öneri",
-      "globalIntro": "Lütfen tüm depo mimarisi incelemesinde tespit edilen şu bulguları ele alın:"
+      "globalIntro": "Lütfen önce tüm depo mimarisi incelemesindeki aşağıdaki bulguları araştırıp doğrulayın. Doğrudan kod değişikliği YAPMAYIN — sorunun gerçek olup olmadığını doğrulayın, kök neden ile etki alanını analiz edin ve değişiklik yapmadan önce bulgularınız ile önerilen planı raporlayın:"
     },
     "mode": {
       "workspace": "Çalışma alanı",
