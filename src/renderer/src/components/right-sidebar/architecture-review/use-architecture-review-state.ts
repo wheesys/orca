@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
@@ -8,17 +8,23 @@ import {
   formatArchitectureSnapshotError
 } from './architecture-review-labels'
 import {
+  openArchitectureFileAtLine,
+  openArchitectureFileDiff
+} from './architecture-review-navigation'
+import {
+  EMPTY_COMPARE_SELECTION,
   EMPTY_ENTRY,
   architectureReviewCacheKey,
-  compareSelectionByWorktree,
   deriveArchitectureWorkspaceMeta,
+  getArchitectureReviewStoreSnapshot,
   isEmptyArchitectureSnapshot,
-  modeByWorktree,
-  openArchitectureFileAtLine,
-  openArchitectureFileDiff,
+  patchArchitectureReviewEntry,
   resolveArchitectureRefreshTarget,
-  reviewCacheByKey,
   seedCompareBranchDefaults,
+  setArchitectureCompareBranches,
+  setArchitectureReviewMode,
+  subscribeArchitectureReviewStore,
+  swapArchitectureCompareBranches,
   type ArchitectureReviewEntryState,
   type ArchitectureReviewMode
 } from './architecture-review-store'
@@ -41,8 +47,12 @@ export function useArchitectureReviewState() {
   const repo = useRepoById(worktree?.repoId ?? null)
   const t = useTranslate()
   const uiLocale = useIntlLocale()
-  const [, setRevision] = useState(0)
   const requestSeqRef = useRef(0)
+
+  const reviewState = useSyncExternalStore(
+    subscribeArchitectureReviewStore,
+    getArchitectureReviewStoreSnapshot
+  )
 
   const worktreeId = activeWorktreeId ?? ''
   const {
@@ -55,20 +65,13 @@ export function useArchitectureReviewState() {
     isLocalGitWorkspace
   } = deriveArchitectureWorkspaceMeta(worktreeId, worktree, repo)
   const mode: ArchitectureReviewMode = worktreeId
-    ? (modeByWorktree.get(worktreeId) ?? (isFolder ? 'global' : 'workspace'))
+    ? (reviewState.modeByWorktree[worktreeId] ?? (isFolder ? 'global' : 'workspace'))
     : 'workspace'
   const activeKey = worktreeId ? architectureReviewCacheKey(worktreeId, mode) : ''
-  const entry = activeKey ? (reviewCacheByKey.get(activeKey) ?? EMPTY_ENTRY) : EMPTY_ENTRY
-  const compareSelection = worktreeId ? (compareSelectionByWorktree.get(worktreeId) ?? {}) : {}
-
-  const patchEntry = useCallback(
-    (targetKey: string, patch: Partial<ArchitectureReviewEntryState>) => {
-      const prev = reviewCacheByKey.get(targetKey) ?? EMPTY_ENTRY
-      reviewCacheByKey.set(targetKey, { ...prev, ...patch })
-      setRevision((n) => n + 1)
-    },
-    []
-  )
+  const entry = activeKey ? (reviewState.entryByKey[activeKey] ?? EMPTY_ENTRY) : EMPTY_ENTRY
+  const compareSelection = worktreeId
+    ? (reviewState.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION)
+    : EMPTY_COMPARE_SELECTION
 
   useEffect(() => {
     if (mode !== 'branches' || !worktreeId || !isLocalGitWorkspace || !repo) {
@@ -77,53 +80,43 @@ export function useArchitectureReviewState() {
     return seedCompareBranchDefaults({
       worktreeId,
       worktreeBranch: worktree?.branch,
-      repo,
-      onChange: () => setRevision((n) => n + 1)
+      repo
     })
   }, [isLocalGitWorkspace, mode, repo, worktree?.branch, worktreeId])
 
   const setMode = useCallback(
     (nextMode: ArchitectureReviewMode) => {
-      if (!worktreeId) {
-        return
+      if (worktreeId) {
+        setArchitectureReviewMode(worktreeId, nextMode)
       }
-      modeByWorktree.set(worktreeId, nextMode)
-      setRevision((n) => n + 1)
     },
     [worktreeId]
   )
 
   const setBaseRef = useCallback(
     (baseRef: string | undefined) => {
-      if (!worktreeId) {
-        return
+      if (worktreeId) {
+        patchArchitectureReviewEntry(architectureReviewCacheKey(worktreeId, 'workspace'), {
+          baseRef
+        })
       }
-      patchEntry(architectureReviewCacheKey(worktreeId, 'workspace'), { baseRef })
     },
-    [patchEntry, worktreeId]
+    [worktreeId]
   )
 
   const setCompareBranches = useCallback(
     (baseRef: string | undefined, targetRef: string | undefined) => {
-      if (!worktreeId) {
-        return
+      if (worktreeId) {
+        setArchitectureCompareBranches(worktreeId, baseRef, targetRef)
       }
-      compareSelectionByWorktree.set(worktreeId, { baseRef, targetRef })
-      setRevision((n) => n + 1)
     },
     [worktreeId]
   )
 
   const swapCompareBranches = useCallback(() => {
-    if (!worktreeId) {
-      return
+    if (worktreeId) {
+      swapArchitectureCompareBranches(worktreeId)
     }
-    const prev = compareSelectionByWorktree.get(worktreeId) ?? {}
-    compareSelectionByWorktree.set(worktreeId, {
-      baseRef: prev.targetRef,
-      targetRef: prev.baseRef
-    })
-    setRevision((n) => n + 1)
   }, [worktreeId])
 
   const cancel = useCallback(async () => {
@@ -131,12 +124,12 @@ export function useArchitectureReviewState() {
     if (!worktreeId || !worktreePath) {
       return
     }
-    patchEntry(architectureReviewCacheKey(worktreeId, mode), {
+    patchArchitectureReviewEntry(architectureReviewCacheKey(worktreeId, mode), {
       collectingSnapshot: false,
       generatingReport: false
     })
     await window.api.git.cancelGenerateArchitectureReview({ worktreePath })
-  }, [mode, patchEntry, worktreeId, worktreePath])
+  }, [mode, worktreeId, worktreePath])
 
   const refresh = useCallback(
     async (options?: { baseRef?: string; targetRef?: string; mode?: ArchitectureReviewMode }) => {
@@ -159,7 +152,7 @@ export function useArchitectureReviewState() {
       const prevFingerprint = current.snapshot?.fingerprint
       const languageChanged = current.reportLanguage !== uiLocale
 
-      patchEntry(targetKey, {
+      patchArchitectureReviewEntry(targetKey, {
         ...(targetMode === 'workspace' && options?.baseRef !== undefined
           ? { baseRef: options.baseRef }
           : {}),
@@ -180,7 +173,7 @@ export function useArchitectureReviewState() {
         return
       }
       if (!snapshotResult.success) {
-        patchEntry(targetKey, {
+        patchArchitectureReviewEntry(targetKey, {
           collectingSnapshot: false,
           generatingReport: false,
           snapshotError: formatArchitectureSnapshotError(t, snapshotResult)
@@ -190,7 +183,7 @@ export function useArchitectureReviewState() {
 
       const snapshot = snapshotResult.snapshot
       if (isEmptyArchitectureSnapshot(snapshot)) {
-        patchEntry(targetKey, {
+        patchArchitectureReviewEntry(targetKey, {
           baseRef: snapshot.baseRef,
           snapshot,
           report: null,
@@ -204,7 +197,7 @@ export function useArchitectureReviewState() {
       }
 
       const fingerprintChanged = prevFingerprint !== snapshot.fingerprint || languageChanged
-      patchEntry(targetKey, {
+      patchArchitectureReviewEntry(targetKey, {
         baseRef: snapshot.baseRef,
         snapshot,
         ...(fingerprintChanged
@@ -227,14 +220,14 @@ export function useArchitectureReviewState() {
         return
       }
       if (!reviewResult.success) {
-        patchEntry(targetKey, {
+        patchArchitectureReviewEntry(targetKey, {
           generatingReport: false,
           reviewError: reviewResult.canceled ? null : formatArchitectureReviewError(t, reviewResult)
         })
         return
       }
 
-      patchEntry(targetKey, {
+      patchArchitectureReviewEntry(targetKey, {
         report: reviewResult.report,
         reportLanguage: uiLocale,
         agentLabel: reviewResult.agentLabel,
@@ -242,17 +235,7 @@ export function useArchitectureReviewState() {
         reviewError: null
       })
     },
-    [
-      isFolder,
-      isLocalGitWorkspace,
-      isLocalWorkspace,
-      patchEntry,
-      repoId,
-      t,
-      uiLocale,
-      worktreeId,
-      worktreePath
-    ]
+    [isFolder, isLocalGitWorkspace, isLocalWorkspace, repoId, t, uiLocale, worktreeId, worktreePath]
   )
 
   const openFileAtLine = useCallback(

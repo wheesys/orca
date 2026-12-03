@@ -1,13 +1,9 @@
-import { useAppStore } from '@/store/index'
-import { joinPath } from '@/lib/path'
 import { getRuntimeRepoBaseRefDefault } from '@/runtime/source-control/references/runtime-repo-client'
 import type {
-  ArchitectureReviewFileChange,
   ArchitectureReviewReport,
   ArchitectureReviewScope,
   ArchitectureReviewSnapshot
 } from '../../../../../shared/architecture-review/architecture-review-types'
-import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
@@ -36,6 +32,12 @@ export type CompareBranchSelection = {
   targetRef?: string
 }
 
+export type ArchitectureReviewStoreState = {
+  entryByKey: Readonly<Record<string, ArchitectureReviewEntryState>>
+  modeByWorktree: Readonly<Record<string, ArchitectureReviewMode>>
+  compareSelectionByWorktree: Readonly<Record<string, CompareBranchSelection>>
+}
+
 export const EMPTY_ENTRY: ArchitectureReviewEntryState = {
   snapshot: null,
   report: null,
@@ -45,9 +47,100 @@ export const EMPTY_ENTRY: ArchitectureReviewEntryState = {
   reviewError: null
 }
 
-export const reviewCacheByKey = new Map<string, ArchitectureReviewEntryState>()
-export const modeByWorktree = new Map<string, ArchitectureReviewMode>()
-export const compareSelectionByWorktree = new Map<string, CompareBranchSelection>()
+export const EMPTY_COMPARE_SELECTION: CompareBranchSelection = {}
+
+let storeState: ArchitectureReviewStoreState = {
+  entryByKey: {},
+  modeByWorktree: {},
+  compareSelectionByWorktree: {}
+}
+
+const listeners = new Set<() => void>()
+
+export function subscribeArchitectureReviewStore(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export function getArchitectureReviewStoreSnapshot(): ArchitectureReviewStoreState {
+  return storeState
+}
+
+function updateStoreState(
+  updater: (prev: ArchitectureReviewStoreState) => ArchitectureReviewStoreState
+): void {
+  const next = updater(storeState)
+  if (next === storeState) {
+    return
+  }
+  storeState = next
+  for (const listener of listeners) {
+    listener()
+  }
+}
+
+export function patchArchitectureReviewEntry(
+  targetKey: string,
+  patch: Partial<ArchitectureReviewEntryState>
+): void {
+  updateStoreState((prev) => {
+    const current = prev.entryByKey[targetKey] ?? EMPTY_ENTRY
+    return {
+      ...prev,
+      entryByKey: {
+        ...prev.entryByKey,
+        [targetKey]: { ...current, ...patch }
+      }
+    }
+  })
+}
+
+export function setArchitectureReviewMode(
+  worktreeId: string,
+  nextMode: ArchitectureReviewMode
+): void {
+  updateStoreState((prev) => {
+    if (prev.modeByWorktree[worktreeId] === nextMode) {
+      return prev
+    }
+    return {
+      ...prev,
+      modeByWorktree: {
+        ...prev.modeByWorktree,
+        [worktreeId]: nextMode
+      }
+    }
+  })
+}
+
+export function setArchitectureCompareBranches(
+  worktreeId: string,
+  baseRef: string | undefined,
+  targetRef: string | undefined
+): void {
+  updateStoreState((prev) => ({
+    ...prev,
+    compareSelectionByWorktree: {
+      ...prev.compareSelectionByWorktree,
+      [worktreeId]: { baseRef, targetRef }
+    }
+  }))
+}
+
+export function swapArchitectureCompareBranches(worktreeId: string): void {
+  updateStoreState((prev) => {
+    const current = prev.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION
+    return {
+      ...prev,
+      compareSelectionByWorktree: {
+        ...prev.compareSelectionByWorktree,
+        [worktreeId]: { baseRef: current.targetRef, targetRef: current.baseRef }
+      }
+    }
+  })
+}
 
 export function architectureReviewCacheKey(
   worktreeId: string,
@@ -70,13 +163,13 @@ export function resolveArchitectureRefreshTarget(input: {
 } | null {
   const { worktreeId, isFolder, isLocalGitWorkspace, options } = input
   const fallbackMode: ArchitectureReviewMode = isFolder ? 'global' : 'workspace'
-  const targetMode = options?.mode ?? modeByWorktree.get(worktreeId) ?? fallbackMode
+  const targetMode = options?.mode ?? storeState.modeByWorktree[worktreeId] ?? fallbackMode
   if (targetMode !== 'global' && !isLocalGitWorkspace) {
     return null
   }
   const targetKey = architectureReviewCacheKey(worktreeId, targetMode)
-  const current = reviewCacheByKey.get(targetKey) ?? EMPTY_ENTRY
-  const storedCompare = compareSelectionByWorktree.get(worktreeId) ?? {}
+  const current = storeState.entryByKey[targetKey] ?? EMPTY_ENTRY
+  const storedCompare = storeState.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION
   const requestedBaseRef =
     targetMode === 'branches'
       ? (options?.baseRef ?? storedCompare.baseRef)
@@ -123,115 +216,24 @@ export function deriveArchitectureWorkspaceMeta(
   }
 }
 
-export function openArchitectureFileAtLine(
-  worktreeId: string,
-  worktreePath: string,
-  relativePath: string,
-  line?: number
-): void {
-  if (!worktreeId || !worktreePath) {
-    return
-  }
-  const absPath = joinPath(worktreePath, relativePath)
-  const language = detectLanguage(relativePath)
-  useAppStore.getState().openFile({
-    filePath: absPath,
-    relativePath,
-    worktreeId,
-    language,
-    mode: 'edit'
-  })
-  if (line && line > 0) {
-    requestAnimationFrame(() => {
-      useAppStore.getState().setPendingEditorReveal({
-        filePath: absPath,
-        line,
-        column: 1,
-        matchLength: 0
-      })
-    })
-  }
-}
-
-export function openArchitectureFileDiff(
-  worktreeId: string,
-  worktreePath: string,
-  change: ArchitectureReviewFileChange,
-  snapshot: ArchitectureReviewSnapshot | null
-): void {
-  if (!worktreeId || !worktreePath) {
-    return
-  }
-  const absPath = joinPath(worktreePath, change.path)
-  const language = detectLanguage(change.path)
-  const store = useAppStore.getState()
-  const bc = snapshot?.branchComparison
-  if (bc?.baseOid && bc.headOid) {
-    store.openBranchDiff(
-      worktreeId,
-      worktreePath,
-      {
-        path: change.path,
-        status: change.status,
-        ...(change.previousPath ? { oldPath: change.previousPath } : {}),
-        added: change.additions,
-        removed: change.deletions
-      },
-      {
-        baseRef: bc.baseRef,
-        baseOid: bc.baseOid,
-        compareRef: bc.targetRef,
-        headOid: bc.headOid,
-        mergeBase: bc.baseOid
-      },
-      language
-    )
-    return
-  }
-  if (change.area === 'untracked') {
-    store.openFile({
-      filePath: absPath,
-      relativePath: change.path,
-      worktreeId,
-      language,
-      mode: 'edit'
-    })
-    return
-  }
-  store.openDiff(
-    worktreeId,
-    absPath,
-    change.path,
-    language,
-    change.area === 'staged',
-    change.previousPath ? { oldPath: change.previousPath } : undefined
-  )
-}
-
 export function seedCompareBranchDefaults(input: {
   worktreeId: string
   worktreeBranch: string | null | undefined
   repo: Repo
-  onChange: () => void
 }): () => void {
-  const { worktreeId, worktreeBranch, repo, onChange } = input
-  const existing = compareSelectionByWorktree.get(worktreeId) ?? {}
+  const { worktreeId, worktreeBranch, repo } = input
+  const existing = storeState.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION
   if (!existing.targetRef && worktreeBranch) {
-    compareSelectionByWorktree.set(worktreeId, {
-      ...existing,
-      targetRef: branchRefLabel(worktreeBranch)
-    })
-    onChange()
+    setArchitectureCompareBranches(worktreeId, existing.baseRef, branchRefLabel(worktreeBranch))
   }
   if (existing.baseRef) {
     return () => {}
   }
-  const workspaceEntry = reviewCacheByKey.get(architectureReviewCacheKey(worktreeId, 'workspace'))
+  const workspaceEntry = storeState.entryByKey[architectureReviewCacheKey(worktreeId, 'workspace')]
   const seedBase = workspaceEntry?.baseRef ?? workspaceEntry?.snapshot?.baseRef
   if (seedBase) {
-    const latest = compareSelectionByWorktree.get(worktreeId) ?? {}
-    compareSelectionByWorktree.set(worktreeId, { ...latest, baseRef: branchRefLabel(seedBase) })
-    onChange()
+    const latest = storeState.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION
+    setArchitectureCompareBranches(worktreeId, branchRefLabel(seedBase), latest.targetRef)
     return () => {}
   }
   let stale = false
@@ -241,13 +243,13 @@ export function seedCompareBranchDefaults(input: {
       if (stale || !res.defaultBaseRef) {
         return
       }
-      const latest = compareSelectionByWorktree.get(worktreeId) ?? {}
+      const latest = storeState.compareSelectionByWorktree[worktreeId] ?? EMPTY_COMPARE_SELECTION
       if (!latest.baseRef) {
-        compareSelectionByWorktree.set(worktreeId, {
-          ...latest,
-          baseRef: branchRefLabel(res.defaultBaseRef)
-        })
-        onChange()
+        setArchitectureCompareBranches(
+          worktreeId,
+          branchRefLabel(res.defaultBaseRef),
+          latest.targetRef
+        )
       }
     })
     .catch(() => {
