@@ -30831,7 +30831,8 @@
     "tabs": {
       "impact": "影響範囲",
       "flows": "フロー",
-      "findings": "レビュー"
+      "findings": "レビュー",
+      "overview": "概要"
     },
     "webUnavailable": "Web クライアントではアーキテクチャレビューを利用できません。",
     "risk": {
@@ -30864,11 +30865,13 @@
       "intro": "現在のワークスペース変更に対する以下のアーキテクチャレビュー指摘に対処してください:",
       "context": "概要",
       "general": "全般",
-      "suggestion": "提案"
+      "suggestion": "提案",
+      "globalIntro": "リポジトリ全体のアーキテクチャレビューで検出された次の指摘に対応してください:"
     },
     "mode": {
       "workspace": "ワークスペース",
-      "branches": "ブランチ比較"
+      "branches": "ブランチ比較",
+      "global": "全体スキャン"
     },
     "branchCompare": {
       "baseLabel": "ベースブランチ",
@@ -30900,6 +30903,33 @@
       "refNotFound": "Git ブランチまたはコミットが見つかりません: {{ref}}",
       "snapshotFailed": "Git 差分スナップショットの収集に失敗しました: {{detail}}",
       "parseFailed": "AI アーキテクチャレビュー結果の解析に失敗しました: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "リポジトリ全体のアーキテクチャをスキャン",
+      "emptyDescription": "モジュール間の依存関係、循環参照、高結合ホットスポットを可視化し、全体の健全性レポートを生成します。",
+      "emptyCta": "全体スキャンを実行",
+      "collecting": "リポジトリのモジュールと依存関係をスキャンしています...",
+      "noFiles": "このワークスペースには解析可能なソースファイルがありません。",
+      "healthTitle": "アーキテクチャ健全性",
+      "statsFiles": "ファイル",
+      "statsModules": "モジュール",
+      "statsLines": "行数",
+      "statsCycles": "循環",
+      "sampledHint": "リポジトリ内の全 {{total}} ファイルから {{scanned}} 個のソースファイルを均等サンプリングしました。",
+      "modulesTitle": "モジュール構成",
+      "fanInOut": "被参照 {{in}} · 参照 {{out}}",
+      "upstreamModules": "依存先",
+      "downstreamModules": "参照元",
+      "keyFiles": "主要ファイル",
+      "cyclesTitle": "循環依存",
+      "hotspotsTitle": "構造ホットスポット",
+      "entrypointsTitle": "エントリーポイント",
+      "manifestsTitle": "マニフェスト",
+      "hotspotHub": "ハブ",
+      "hotspotLarge": "巨大ファイル",
+      "hotspotHighCoupling": "高結合",
+      "fileMetric": "{{lines}}行 · 被参照 {{fanIn}}",
+      "hotspotMetric": "{{lines}}行 · {{fanIn}}/{{fanOut}}"
     }
   }
 }

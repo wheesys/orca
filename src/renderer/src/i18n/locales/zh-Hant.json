@@ -30834,7 +30834,8 @@
     "tabs": {
       "impact": "影響範圍",
       "flows": "執行流程",
-      "findings": "審查建議"
+      "findings": "審查建議",
+      "overview": "架構總覽"
     },
     "webUnavailable": "Web 用戶端無法使用架構審查。",
     "risk": {
@@ -30867,11 +30868,13 @@
       "intro": "請處理以下針對目前工作區變更的架構審查建議：",
       "context": "背景",
       "general": "一般",
-      "suggestion": "建議"
+      "suggestion": "建議",
+      "globalIntro": "請處理以下全倉架構審查發現："
     },
     "mode": {
       "workspace": "目前工作區",
-      "branches": "雙分支對比"
+      "branches": "雙分支對比",
+      "global": "全域掃描"
     },
     "branchCompare": {
       "baseLabel": "基準分支",
@@ -30903,6 +30906,33 @@
       "refNotFound": "找不到 Git 分支或提交：{{ref}}",
       "snapshotFailed": "擷取 Git 差異快照失敗：{{detail}}",
       "parseFailed": "解析 AI 架構審查結果失敗：{{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "掃描全倉整體架構",
+      "emptyDescription": "梳理模組依賴拓撲、循環引用、高耦合熱點檔案，並產生全倉架構健康度報告。",
+      "emptyCta": "開始全域掃描",
+      "collecting": "正在掃描儲存庫模組與依賴關係...",
+      "noFiles": "目前工作區未發現可分析的原始碼檔案。",
+      "healthTitle": "架構健康度",
+      "statsFiles": "檔案數",
+      "statsModules": "模組數",
+      "statsLines": "程式碼行",
+      "statsCycles": "循環依賴",
+      "sampledHint": "已從儲存庫共 {{total}} 個檔案中依模組均勻取樣分析 {{scanned}} 個原始碼檔案。",
+      "modulesTitle": "模組架構圖",
+      "fanInOut": "入 {{in}} · 出 {{out}}",
+      "upstreamModules": "依賴模組",
+      "downstreamModules": "被呼叫方",
+      "keyFiles": "核心檔案",
+      "cyclesTitle": "循環依賴",
+      "hotspotsTitle": "架構熱點",
+      "entrypointsTitle": "進入點",
+      "manifestsTitle": "設定清單",
+      "hotspotHub": "核心樞紐",
+      "hotspotLarge": "大型檔案",
+      "hotspotHighCoupling": "高耦合",
+      "fileMetric": "{{lines}}行 · 入 {{fanIn}}",
+      "hotspotMetric": "{{lines}}行 · {{fanIn}}/{{fanOut}}"
     }
   }
 }

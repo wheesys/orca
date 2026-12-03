@@ -31661,7 +31661,8 @@
     "tabs": {
       "impact": "Etki",
       "flows": "Akışlar",
-      "findings": "İnceleme"
+      "findings": "İnceleme",
+      "overview": "Genel bakış"
     },
     "webUnavailable": "Mimari İnceleme web istemcisinde kullanılamaz.",
     "risk": {
@@ -31694,11 +31695,13 @@
       "intro": "Lütfen mevcut çalışma alanı değişikliklerindeki şu mimari inceleme bulgularını ele alın:",
       "context": "Bağlam",
       "general": "genel",
-      "suggestion": "Öneri"
+      "suggestion": "Öneri",
+      "globalIntro": "Lütfen tüm depo mimarisi incelemesinde tespit edilen şu bulguları ele alın:"
     },
     "mode": {
       "workspace": "Çalışma alanı",
-      "branches": "Dalları karşılaştır"
+      "branches": "Dalları karşılaştır",
+      "global": "Genel tarama"
     },
     "branchCompare": {
       "baseLabel": "Temel dal",
@@ -31730,6 +31733,33 @@
       "refNotFound": "Git dalı veya commit bulunamadı: {{ref}}",
       "snapshotFailed": "Git diff anlık görüntüsü toplanamadı: {{detail}}",
       "parseFailed": "Yapay zeka mimari inceleme çıktısı ayrıştırılamadı: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "Tüm depo mimarisini tara",
+      "emptyDescription": "Modül bağımlılıklarını, döngüsel bağlantıları ve yüksek bağlılık noktalarını çıkarıp genel mimari sağlık raporu oluşturur.",
+      "emptyCta": "Genel Taramayı Başlat",
+      "collecting": "Depo modülleri ve bağımlılıkları taranıyor...",
+      "noFiles": "Bu çalışma alanında analiz edilebilir kaynak dosya bulunamadı.",
+      "healthTitle": "Mimari Sağlık",
+      "statsFiles": "Dosyalar",
+      "statsModules": "Modüller",
+      "statsLines": "Satır",
+      "statsCycles": "Döngüler",
+      "sampledHint": "Toplam {{total}} depo dosyasından {{scanned}} kaynak dosya dengeli biçimde örneklenmiştir.",
+      "modulesTitle": "Modül Mimarisi",
+      "fanInOut": "giriş {{in}} · çıkış {{out}}",
+      "upstreamModules": "Bağımlılıklar",
+      "downstreamModules": "Kullananlar",
+      "keyFiles": "Temel dosyalar",
+      "cyclesTitle": "Döngüsel Bağımlılıklar",
+      "hotspotsTitle": "Mimari Sıcak Noktalar",
+      "entrypointsTitle": "Giriş noktaları",
+      "manifestsTitle": "Manifestolar",
+      "hotspotHub": "Merkez",
+      "hotspotLarge": "Büyük dosya",
+      "hotspotHighCoupling": "Yüksek bağlılık",
+      "fileMetric": "{{lines}} satır · giriş {{fanIn}}",
+      "hotspotMetric": "{{lines}} satır · {{fanIn}}/{{fanOut}}"
     }
   }
 }

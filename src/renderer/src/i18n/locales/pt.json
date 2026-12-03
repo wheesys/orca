@@ -32166,7 +32166,8 @@
     "tabs": {
       "impact": "Impacto",
       "flows": "Fluxos",
-      "findings": "Revisão"
+      "findings": "Revisão",
+      "overview": "Visão geral"
     },
     "webUnavailable": "A revisão de arquitetura não está disponível no cliente web.",
     "risk": {
@@ -32199,11 +32200,13 @@
       "intro": "Resolva os seguintes pontos da revisão de arquitetura nas alterações atuais do workspace:",
       "context": "Contexto",
       "general": "geral",
-      "suggestion": "Sugestão"
+      "suggestion": "Sugestão",
+      "globalIntro": "Resolva os seguintes apontamentos da revisão arquitetural completa do repositório:"
     },
     "mode": {
       "workspace": "Espaço de trabalho",
-      "branches": "Comparar branches"
+      "branches": "Comparar branches",
+      "global": "Varredura global"
     },
     "branchCompare": {
       "baseLabel": "Branch base",
@@ -32235,6 +32238,33 @@
       "refNotFound": "Branch ou commit Git não encontrado: {{ref}}",
       "snapshotFailed": "Falha ao coletar snapshot do diff Git: {{detail}}",
       "parseFailed": "Falha ao analisar a saída da revisão de arquitetura por IA: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "Analisar a arquitetura de todo o repositório",
+      "emptyDescription": "Mapeia dependências entre módulos, referências circulares, pontos críticos de acoplamento e gera um relatório geral.",
+      "emptyCta": "Executar varredura global",
+      "collecting": "Analisando módulos e dependências do repositório...",
+      "noFiles": "Nenhum arquivo-fonte analisável encontrado neste workspace.",
+      "healthTitle": "Saúde da arquitetura",
+      "statsFiles": "Arquivos",
+      "statsModules": "Módulos",
+      "statsLines": "Linhas",
+      "statsCycles": "Ciclos",
+      "sampledHint": "Amostragem uniforme de {{scanned}} arquivos de código entre {{total}} arquivos.",
+      "modulesTitle": "Arquitetura de módulos",
+      "fanInOut": "ent {{in}} · saí {{out}}",
+      "upstreamModules": "Depende de",
+      "downstreamModules": "Usado por",
+      "keyFiles": "Arquivos-chave",
+      "cyclesTitle": "Dependências circulares",
+      "hotspotsTitle": "Pontos críticos",
+      "entrypointsTitle": "Pontos de entrada",
+      "manifestsTitle": "Manifestos",
+      "hotspotHub": "Núcleo",
+      "hotspotLarge": "Grande",
+      "hotspotHighCoupling": "Alto acoplamento",
+      "fileMetric": "{{lines}}L · ent {{fanIn}}",
+      "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
     }
   }
 }

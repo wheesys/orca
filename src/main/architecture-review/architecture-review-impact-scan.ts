@@ -72,7 +72,7 @@ const TS_JS_CANDIDATE_SUFFIXES = [
   '/index.jsx'
 ]
 
-async function runWithConcurrency<T, R>(
+export async function runWithConcurrency<T, R>(
   items: readonly T[],
   limit: number,
   worker: (item: T) => Promise<R>

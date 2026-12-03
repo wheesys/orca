@@ -4,14 +4,20 @@ import { getRuntimeRepoBaseRefDefault } from '@/runtime/source-control/reference
 import type {
   ArchitectureReviewFileChange,
   ArchitectureReviewReport,
+  ArchitectureReviewScope,
   ArchitectureReviewSnapshot
 } from '../../../../../shared/architecture-review/architecture-review-types'
 import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
-import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID
+} from '../../../../../shared/execution-host/execution-host'
 import { branchRefLabel } from '../../../../../shared/git/refs/branch-ref-label'
+import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
+import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 
-export type ArchitectureReviewMode = 'workspace' | 'branches'
+export type ArchitectureReviewMode = ArchitectureReviewScope
 
 export type ArchitectureReviewEntryState = {
   baseRef?: string
@@ -48,6 +54,73 @@ export function architectureReviewCacheKey(
   mode: ArchitectureReviewMode
 ): string {
   return `${worktreeId}::${mode}`
+}
+
+export function resolveArchitectureRefreshTarget(input: {
+  worktreeId: string
+  isFolder: boolean
+  isLocalGitWorkspace: boolean
+  options?: { baseRef?: string; targetRef?: string; mode?: ArchitectureReviewMode }
+}): {
+  targetMode: ArchitectureReviewMode
+  targetKey: string
+  current: ArchitectureReviewEntryState
+  requestedBaseRef?: string
+  requestedTargetRef?: string
+} | null {
+  const { worktreeId, isFolder, isLocalGitWorkspace, options } = input
+  const fallbackMode: ArchitectureReviewMode = isFolder ? 'global' : 'workspace'
+  const targetMode = options?.mode ?? modeByWorktree.get(worktreeId) ?? fallbackMode
+  if (targetMode !== 'global' && !isLocalGitWorkspace) {
+    return null
+  }
+  const targetKey = architectureReviewCacheKey(worktreeId, targetMode)
+  const current = reviewCacheByKey.get(targetKey) ?? EMPTY_ENTRY
+  const storedCompare = compareSelectionByWorktree.get(worktreeId) ?? {}
+  const requestedBaseRef =
+    targetMode === 'branches'
+      ? (options?.baseRef ?? storedCompare.baseRef)
+      : targetMode === 'workspace'
+        ? (options?.baseRef ?? current.baseRef)
+        : undefined
+  const requestedTargetRef =
+    targetMode === 'branches' ? (options?.targetRef ?? storedCompare.targetRef) : undefined
+  if (targetMode === 'branches' && (!requestedBaseRef || !requestedTargetRef)) {
+    return null
+  }
+  return { targetMode, targetKey, current, requestedBaseRef, requestedTargetRef }
+}
+
+export function isEmptyArchitectureSnapshot(snapshot: ArchitectureReviewSnapshot): boolean {
+  return snapshot.scope === 'global'
+    ? (snapshot.globalScan?.scannedCodeFiles ?? 0) === 0
+    : snapshot.changedFiles.length === 0
+}
+
+export function deriveArchitectureWorkspaceMeta(
+  worktreeId: string,
+  worktree: { path?: string; hostId?: string } | null,
+  repo: Repo | null
+) {
+  const scope = parseWorkspaceKey(worktreeId)
+  const isFolder = scope?.type === 'folder' || (repo ? isFolderRepo(repo) : false)
+  const isRemote = Boolean(
+    worktree &&
+    (worktree.hostId?.startsWith('ssh:') ||
+      worktree.hostId?.startsWith('runtime:') ||
+      (repo && getRepoExecutionHostId(repo) !== 'local'))
+  )
+  const worktreePath = worktree?.path ?? ''
+  const isLocalWorkspace = Boolean(worktreeId && worktreePath && !isRemote)
+  return {
+    repoId: repo?.id ?? null,
+    repoHostId: repo ? getRepoExecutionHostId(repo) : LOCAL_EXECUTION_HOST_ID,
+    isFolder,
+    isRemote,
+    worktreePath,
+    isLocalWorkspace,
+    isLocalGitWorkspace: Boolean(isLocalWorkspace && !isFolder)
+  }
 }
 
 export function openArchitectureFileAtLine(

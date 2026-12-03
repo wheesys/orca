@@ -4,7 +4,10 @@ import type {
   ArchitectureReviewFileStatus,
   ArchitectureReviewFindingCategory,
   ArchitectureReviewFlowNodeKind,
+  ArchitectureReviewGlobalHotspotReason,
   ArchitectureReviewRiskLevel,
+  ArchitectureReviewScope,
+  ArchitectureReviewSnapshot,
   CollectArchitectureReviewSnapshotResult,
   GenerateArchitectureReviewResult
 } from '../../../../../shared/architecture-review/architecture-review-types'
@@ -84,13 +87,37 @@ export function findingCategoryLabel(
   }
 }
 
-export function buildFindingsPromptOptions(t: Translate, summary?: string): FindingsPromptOptions {
+export function hotspotReasonLabel(
+  t: Translate,
+  reason: ArchitectureReviewGlobalHotspotReason
+): string {
+  switch (reason) {
+    case 'hub':
+      return t('architectureReview.globalScan.hotspotHub', 'Hub')
+    case 'large':
+      return t('architectureReview.globalScan.hotspotLarge', 'Large')
+    case 'high-coupling':
+      return t('architectureReview.globalScan.hotspotHighCoupling', 'High coupling')
+  }
+}
+
+export function buildFindingsPromptOptions(
+  t: Translate,
+  summary?: string,
+  scope?: ArchitectureReviewScope
+): FindingsPromptOptions {
   return {
     summary,
-    intro: t(
-      'architectureReview.prompt.intro',
-      'Please address the following architecture review findings on the current workspace changes:'
-    ),
+    intro:
+      scope === 'global'
+        ? t(
+            'architectureReview.prompt.globalIntro',
+            'Please address the following whole-repository architecture review findings:'
+          )
+        : t(
+            'architectureReview.prompt.intro',
+            'Please address the following architecture review findings on the current workspace changes:'
+          ),
     contextLabel: t('architectureReview.prompt.context', 'Context'),
     generalLocation: t('architectureReview.prompt.general', 'general'),
     suggestionLabel: t('architectureReview.prompt.suggestion', 'Suggestion'),
@@ -158,4 +185,29 @@ export function formatArchitectureReviewError(
     )
   }
   return textGenerationErrorText(result)
+}
+
+export function formatSnapshotEmptyMessage(
+  t: Translate,
+  snapshot: Pick<ArchitectureReviewSnapshot, 'globalScan' | 'branchComparison' | 'baseRef'>
+): string {
+  if (snapshot.globalScan) {
+    return t(
+      'architectureReview.globalScan.noFiles',
+      'No analyzable source files found in this workspace.'
+    )
+  }
+  if (snapshot.branchComparison) {
+    return t(
+      'architectureReview.branchCompare.noDifferences',
+      'No file differences found between {{baseRef}} and {{targetRef}}.',
+      {
+        baseRef: snapshot.branchComparison.baseRef,
+        targetRef: snapshot.branchComparison.targetRef
+      }
+    )
+  }
+  return t('architectureReview.noChanges', 'No changes found against {{baseRef}}.', {
+    baseRef: snapshot.baseRef
+  })
 }

@@ -31239,7 +31239,8 @@
     "tabs": {
       "impact": "Auswirkung",
       "flows": "Abläufe",
-      "findings": "Review"
+      "findings": "Review",
+      "overview": "Überblick"
     },
     "webUnavailable": "Architektur-Review ist im Web-Client nicht verfügbar.",
     "risk": {
@@ -31272,11 +31273,13 @@
       "intro": "Bitte beheben Sie folgende Architektur-Review-Befunde in den aktuellen Arbeitsbereichsänderungen:",
       "context": "Kontext",
       "general": "Allgemein",
-      "suggestion": "Vorschlag"
+      "suggestion": "Vorschlag",
+      "globalIntro": "Bitte beheben Sie die folgenden Erkenntnisse aus der Architekturprüfung des gesamten Repositorys:"
     },
     "mode": {
       "workspace": "Arbeitsbereich",
-      "branches": "Branches vergleichen"
+      "branches": "Branches vergleichen",
+      "global": "Gesamtscan"
     },
     "branchCompare": {
       "baseLabel": "Basis-Branch",
@@ -31308,6 +31311,33 @@
       "refNotFound": "Git-Branch oder Commit nicht gefunden: {{ref}}",
       "snapshotFailed": "Git-Diff-Snapshot konnte nicht erfasst werden: {{detail}}",
       "parseFailed": "KI-Architekturprüfungsausgabe konnte nicht verarbeitet werden: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "Gesamte Repository-Architektur scannen",
+      "emptyDescription": "Analysiert Modulabhängigkeiten, zyklische Verweise sowie stark gekoppelte Hotspots und erstellt einen Zustandsbericht.",
+      "emptyCta": "Gesamtscan starten",
+      "collecting": "Repository-Module und Abhängigkeiten werden gescannt...",
+      "noFiles": "Keine analysierbaren Quelldateien in diesem Arbeitsbereich gefunden.",
+      "healthTitle": "Architektur-Zustand",
+      "statsFiles": "Dateien",
+      "statsModules": "Module",
+      "statsLines": "Zeilen",
+      "statsCycles": "Zyklen",
+      "sampledHint": "{{scanned}} Quelldateien gleichmäßig aus insgesamt {{total}} Repository-Dateien ausgewählt.",
+      "modulesTitle": "Modularchitektur",
+      "fanInOut": "ein {{in}} · aus {{out}}",
+      "upstreamModules": "Abhängig von",
+      "downstreamModules": "Verwendet von",
+      "keyFiles": "Schlüsseldateien",
+      "cyclesTitle": "Zyklische Abhängigkeiten",
+      "hotspotsTitle": "Architektur-Hotspots",
+      "entrypointsTitle": "Einstiegspunkte",
+      "manifestsTitle": "Manifeste",
+      "hotspotHub": "Knotenpunkt",
+      "hotspotLarge": "Groß",
+      "hotspotHighCoupling": "Hohe Kopplung",
+      "fileMetric": "{{lines}}Z · ein {{fanIn}}",
+      "hotspotMetric": "{{lines}}Z · {{fanIn}}/{{fanOut}}"
     }
   }
 }

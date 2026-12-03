@@ -95,12 +95,12 @@ export function ArchitectureReviewPanelHeader({
       </div>
 
       <div className="border-b border-border px-3 py-1.5">
-        <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-background p-0.5">
+        <div className="grid grid-cols-3 gap-1 rounded-md border border-border bg-background p-0.5">
           <button
             type="button"
             onClick={() => onChangeMode('workspace')}
             className={cn(
-              'rounded px-2 py-1 text-xs font-medium transition-colors',
+              'truncate rounded px-1.5 py-1 text-xs font-medium transition-colors',
               mode === 'workspace'
                 ? 'bg-accent text-foreground'
                 : 'text-muted-foreground hover:text-foreground'
@@ -112,13 +112,25 @@ export function ArchitectureReviewPanelHeader({
             type="button"
             onClick={() => onChangeMode('branches')}
             className={cn(
-              'rounded px-2 py-1 text-xs font-medium transition-colors',
+              'truncate rounded px-1.5 py-1 text-xs font-medium transition-colors',
               mode === 'branches'
                 ? 'bg-accent text-foreground'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {t('architectureReview.mode.branches', 'Compare branches')}
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeMode('global')}
+            className={cn(
+              'truncate rounded px-1.5 py-1 text-xs font-medium transition-colors',
+              mode === 'global'
+                ? 'bg-accent text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            {t('architectureReview.mode.global', 'Global scan')}
           </button>
         </div>
       </div>

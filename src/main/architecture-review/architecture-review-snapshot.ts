@@ -2,9 +2,11 @@ import { readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import type {
   ArchitectureReviewFileArea,
+  ArchitectureReviewScope,
   ArchitectureReviewSnapshot
 } from '../../shared/architecture-review/architecture-review-types'
 import { collectBranchCompareArchitectureSnapshot } from './architecture-review-branch-snapshot'
+import { collectGlobalArchitectureReviewSnapshot } from './architecture-review-global-snapshot'
 import {
   MAX_DIFF_PATCH_CHARS,
   MAX_DIFF_PER_FILE_CHARS,
@@ -87,12 +89,16 @@ function parsePorcelainStatusZ(output: string): {
 
 export async function collectLocalArchitectureReviewSnapshot(input: {
   worktreePath: string
+  scope?: ArchitectureReviewScope
   baseRef?: string
   targetRef?: string
   gitOptions: LocalGitOptions
   signal?: AbortSignal
 }): Promise<ArchitectureReviewSnapshot> {
   const { worktreePath, gitOptions, signal } = input
+  if (input.scope === 'global') {
+    return collectGlobalArchitectureReviewSnapshot({ worktreePath, gitOptions, signal })
+  }
   const requestedTarget = input.targetRef?.trim()
   if (requestedTarget) {
     const baseRef = await resolveCompareBaseRef(worktreePath, gitOptions, input.baseRef, signal)
@@ -191,6 +197,7 @@ export async function collectLocalArchitectureReviewSnapshot(input: {
   ])
 
   return {
+    scope: 'workspace',
     worktreePath,
     branch,
     baseRef,

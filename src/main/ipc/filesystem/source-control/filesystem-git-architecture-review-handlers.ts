@@ -1,5 +1,6 @@
 import { ipcMain } from 'electron'
 import type {
+  ArchitectureReviewScope,
   ArchitectureReviewSnapshot,
   CollectArchitectureReviewSnapshotResult,
   GenerateArchitectureReviewResult
@@ -40,6 +41,7 @@ export function registerFilesystemGitArchitectureReviewHandlers(
       _event,
       args: {
         worktreePath: string
+        scope?: ArchitectureReviewScope
         baseRef?: string
         targetRef?: string
         connectionId?: string
@@ -57,6 +59,7 @@ export function registerFilesystemGitArchitectureReviewHandlers(
         )
         const snapshot = await collectLocalArchitectureReviewSnapshot({
           worktreePath,
+          scope: args.scope,
           baseRef: args.baseRef,
           targetRef: args.targetRef,
           gitOptions

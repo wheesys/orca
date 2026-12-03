@@ -2,6 +2,56 @@ import type { TextGenerationFailureFields } from '../text-generation/text-genera
 
 export type ArchitectureReviewFileStatus = 'added' | 'modified' | 'deleted' | 'renamed'
 export type ArchitectureReviewFileArea = 'staged' | 'unstaged' | 'untracked' | 'branch'
+export type ArchitectureReviewScope = 'workspace' | 'branches' | 'global'
+
+export type ArchitectureReviewGlobalHotspotReason = 'hub' | 'large' | 'high-coupling'
+
+export type ArchitectureReviewGlobalKeyFile = {
+  path: string
+  lines: number
+  exportCount: number
+  fanIn: number
+}
+
+export type ArchitectureReviewGlobalModule = {
+  id: string
+  fileCount: number
+  totalLines: number
+  fanIn: number
+  fanOut: number
+  upstreamModules: string[]
+  downstreamModules: string[]
+  keyFiles: ArchitectureReviewGlobalKeyFile[]
+}
+
+export type ArchitectureReviewGlobalEdge = {
+  fromModule: string
+  toModule: string
+  count: number
+}
+
+export type ArchitectureReviewGlobalHotspot = {
+  path: string
+  moduleId: string
+  lines: number
+  fanIn: number
+  fanOut: number
+  reason: ArchitectureReviewGlobalHotspotReason
+}
+
+export type ArchitectureReviewGlobalScan = {
+  totalFiles: number
+  scannedCodeFiles: number
+  totalModules: number
+  totalLines: number
+  truncated: boolean
+  manifests: string[]
+  entrypoints: string[]
+  modules: ArchitectureReviewGlobalModule[]
+  moduleEdges: ArchitectureReviewGlobalEdge[]
+  cycles: string[][]
+  hotspots: ArchitectureReviewGlobalHotspot[]
+}
 
 export type ArchitectureReviewFileChange = {
   path: string
@@ -42,11 +92,13 @@ export type ArchitectureReviewBranchComparison = {
 }
 
 export type ArchitectureReviewSnapshot = {
+  scope?: ArchitectureReviewScope
   worktreePath: string
   branch: string | null
   baseRef: string
   targetRef?: string
   branchComparison?: ArchitectureReviewBranchComparison
+  globalScan?: ArchitectureReviewGlobalScan
   fingerprint: string
   collectedAt: string
   changedFiles: ArchitectureReviewFileChange[]

@@ -22,6 +22,7 @@ import type { ResolvedSourceControlAiGenerationParams } from '../../../shared/so
 import type { SourceControlAiSettings } from '../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import type { TextGenerationFailureFields } from '../../../shared/text-generation/text-generation-failure-copy'
 import type {
+  ArchitectureReviewScope,
   ArchitectureReviewSnapshot,
   CollectArchitectureReviewSnapshotResult,
   GenerateArchitectureReviewResult
@@ -163,6 +164,7 @@ export type GitOperationApi = {
   }) => Promise<void>
   collectArchitectureReviewSnapshot: (args: {
     worktreePath: string
+    scope?: ArchitectureReviewScope
     baseRef?: string
     targetRef?: string
     connectionId?: string

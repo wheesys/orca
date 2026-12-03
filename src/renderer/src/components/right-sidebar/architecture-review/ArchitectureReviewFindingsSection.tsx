@@ -4,7 +4,8 @@ import { toast } from 'sonner'
 import { formatArchitectureFindingsPrompt } from '../../../../../shared/architecture-review/architecture-review-prompt'
 import type {
   ArchitectureReviewFinding,
-  ArchitectureReviewRiskLevel
+  ArchitectureReviewRiskLevel,
+  ArchitectureReviewScope
 } from '../../../../../shared/architecture-review/architecture-review-types'
 import { ReviewNotesSendMenuContent } from '@/components/editor/review-note-delivery/ReviewNotesSendMenuContent'
 import { Badge } from '@/components/ui/badge'
@@ -25,6 +26,7 @@ import {
 type ArchitectureReviewFindingsSectionProps = {
   worktreeId: string
   activeGroupId: string
+  scope?: ArchitectureReviewScope
   summary?: string
   findings: readonly ArchitectureReviewFinding[]
   generatingReport: boolean
@@ -43,6 +45,7 @@ const SEVERITY_VARIANT: Record<
 export function ArchitectureReviewFindingsSection({
   worktreeId,
   activeGroupId,
+  scope,
   summary,
   findings,
   generatingReport,
@@ -67,9 +70,12 @@ export function ArchitectureReviewFindingsSection({
   const promptText = useMemo(
     () =>
       selectedFindings.length > 0
-        ? formatArchitectureFindingsPrompt(selectedFindings, buildFindingsPromptOptions(t, summary))
+        ? formatArchitectureFindingsPrompt(
+            selectedFindings,
+            buildFindingsPromptOptions(t, summary, scope)
+          )
         : '',
-    [selectedFindings, summary, t]
+    [scope, selectedFindings, summary, t]
   )
 
   const toggleFinding = (id: string): void => {

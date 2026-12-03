@@ -31296,7 +31296,8 @@
     "tabs": {
       "impact": "影响范围",
       "flows": "流转流程",
-      "findings": "审查建议"
+      "findings": "审查建议",
+      "overview": "架构总览"
     },
     "webUnavailable": "Web 客户端暂不支持架构审查。",
     "risk": {
@@ -31329,11 +31330,13 @@
       "intro": "请处理以下针对当前工作区变更的架构审查建议：",
       "context": "上下文",
       "general": "全局",
-      "suggestion": "建议"
+      "suggestion": "建议",
+      "globalIntro": "请处理以下全仓架构审查发现："
     },
     "mode": {
       "workspace": "当前工作区",
-      "branches": "双分支对比"
+      "branches": "双分支对比",
+      "global": "全局扫描"
     },
     "branchCompare": {
       "baseLabel": "基准分支",
@@ -31365,6 +31368,33 @@
       "refNotFound": "未找到 Git 分支或提交：{{ref}}",
       "snapshotFailed": "采集 Git 差异快照失败：{{detail}}",
       "parseFailed": "解析 AI 架构审查结果失败：{{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "扫描全仓整体架构",
+      "emptyDescription": "梳理模块依赖拓扑、循环引用、高耦合热点文件，并生成全仓架构健康度报告。",
+      "emptyCta": "开始全局扫描",
+      "collecting": "正在扫描仓库模块与依赖关系...",
+      "noFiles": "当前工作区未发现可分析的源码文件。",
+      "healthTitle": "架构健康度",
+      "statsFiles": "文件数",
+      "statsModules": "模块数",
+      "statsLines": "代码行",
+      "statsCycles": "循环依赖",
+      "sampledHint": "已从仓库共 {{total}} 个文件中按模块均匀采样分析 {{scanned}} 个源码文件。",
+      "modulesTitle": "模块架构图",
+      "fanInOut": "入 {{in}} · 出 {{out}}",
+      "upstreamModules": "依赖模块",
+      "downstreamModules": "被调用方",
+      "keyFiles": "核心文件",
+      "cyclesTitle": "循环依赖",
+      "hotspotsTitle": "架构热点",
+      "entrypointsTitle": "入口文件",
+      "manifestsTitle": "配置清单",
+      "hotspotHub": "核心枢纽",
+      "hotspotLarge": "大文件",
+      "hotspotHighCoupling": "高耦合",
+      "fileMetric": "{{lines}}行 · 入 {{fanIn}}",
+      "hotspotMetric": "{{lines}}行 · {{fanIn}}/{{fanOut}}"
     }
   }
 }

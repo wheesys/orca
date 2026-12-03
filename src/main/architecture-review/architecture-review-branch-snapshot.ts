@@ -201,6 +201,7 @@ export async function collectBranchCompareArchitectureSnapshot(input: {
   ])
 
   return {
+    scope: 'branches',
     worktreePath,
     branch: targetRef,
     baseRef,

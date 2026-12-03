@@ -1,3 +1,4 @@
+import type { ArchitectureReviewScope } from '../../../../../shared/architecture-review/architecture-review-types'
 import { translate } from '@/i18n/i18n'
 
 export function createWebArchitectureReviewGitApi() {
@@ -9,7 +10,13 @@ export function createWebArchitectureReviewGitApi() {
     )
   })
   return {
-    collectArchitectureReviewSnapshot: async () => unavailable(),
+    collectArchitectureReviewSnapshot: async (_args: {
+      worktreePath: string
+      scope?: ArchitectureReviewScope
+      baseRef?: string
+      targetRef?: string
+      connectionId?: string
+    }) => unavailable(),
     generateArchitectureReview: async () => unavailable(),
     cancelGenerateArchitectureReview: () => Promise.resolve()
   }

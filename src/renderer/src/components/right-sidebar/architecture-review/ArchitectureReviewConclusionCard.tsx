@@ -1,7 +1,8 @@
 import React from 'react'
 import type {
   ArchitectureReviewConclusionVerdict,
-  ArchitectureReviewReport
+  ArchitectureReviewReport,
+  ArchitectureReviewScope
 } from '../../../../../shared/architecture-review/architecture-review-types'
 import { Badge } from '@/components/ui/badge'
 import { useTranslate } from '@/i18n/use-translate'
@@ -9,6 +10,7 @@ import { conclusionVerdictLabel } from './architecture-review-labels'
 
 type ArchitectureReviewConclusionCardProps = {
   report: ArchitectureReviewReport
+  scope?: ArchitectureReviewScope
   agentLabel?: string
 }
 
@@ -23,6 +25,7 @@ const VERDICT_BADGE_VARIANT: Record<
 
 export function ArchitectureReviewConclusionCard({
   report,
+  scope,
   agentLabel
 }: ArchitectureReviewConclusionCardProps): React.JSX.Element {
   const t = useTranslate()
@@ -33,7 +36,9 @@ export function ArchitectureReviewConclusionCard({
       <div className="flex items-center justify-between gap-2">
         <span className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
           {conclusion
-            ? t('architectureReview.conclusion.title', 'Comparison Conclusion')
+            ? scope === 'global'
+              ? t('architectureReview.globalScan.healthTitle', 'Architecture Health')
+              : t('architectureReview.conclusion.title', 'Comparison Conclusion')
             : t('architectureReview.summary.title', 'Architectural Summary')}
         </span>
         <div className="flex shrink-0 items-center gap-1.5">

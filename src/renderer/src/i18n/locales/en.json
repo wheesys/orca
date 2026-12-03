@@ -32323,7 +32323,8 @@
     "tabs": {
       "impact": "Impact",
       "flows": "Flows",
-      "findings": "Review"
+      "findings": "Review",
+      "overview": "Overview"
     },
     "webUnavailable": "Architecture Review is unavailable in the web client.",
     "risk": {
@@ -32356,11 +32357,13 @@
       "intro": "Please address the following architecture review findings on the current workspace changes:",
       "context": "Context",
       "general": "general",
-      "suggestion": "Suggestion"
+      "suggestion": "Suggestion",
+      "globalIntro": "Please address the following whole-repository architecture review findings:"
     },
     "mode": {
       "workspace": "Workspace",
-      "branches": "Compare branches"
+      "branches": "Compare branches",
+      "global": "Global scan"
     },
     "branchCompare": {
       "baseLabel": "Base branch",
@@ -32392,6 +32395,33 @@
       "refNotFound": "Git branch or commit not found: {{ref}}",
       "snapshotFailed": "Failed to collect Git diff snapshot: {{detail}}",
       "parseFailed": "Failed to parse AI architecture review output: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "Scan the whole repository architecture",
+      "emptyDescription": "Maps module dependencies, circular links, high-coupling hotspots, and generates a whole-repo health report.",
+      "emptyCta": "Run Global Scan",
+      "collecting": "Scanning repository modules and dependencies...",
+      "noFiles": "No analyzable source files found in this workspace.",
+      "healthTitle": "Architecture Health",
+      "statsFiles": "Files",
+      "statsModules": "Modules",
+      "statsLines": "Lines",
+      "statsCycles": "Cycles",
+      "sampledHint": "Evenly sampled {{scanned}} code files out of {{total}} repository files.",
+      "modulesTitle": "Module Architecture",
+      "fanInOut": "in {{in}} · out {{out}}",
+      "upstreamModules": "Depends on",
+      "downstreamModules": "Used by",
+      "keyFiles": "Key files",
+      "cyclesTitle": "Circular Dependencies",
+      "hotspotsTitle": "Architectural Hotspots",
+      "entrypointsTitle": "Entrypoints",
+      "manifestsTitle": "Manifests",
+      "hotspotHub": "Hub",
+      "hotspotLarge": "Large",
+      "hotspotHighCoupling": "High coupling",
+      "fileMetric": "{{lines}}L · in {{fanIn}}",
+      "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
     }
   },
   "workspaceCleanup": {

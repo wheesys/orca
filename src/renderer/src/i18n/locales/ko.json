@@ -31599,7 +31599,8 @@
     "tabs": {
       "impact": "영향 범위",
       "flows": "실행 흐름",
-      "findings": "리뷰"
+      "findings": "리뷰",
+      "overview": "개요"
     },
     "webUnavailable": "웹 클라이언트에서는 아키텍처 리뷰를 사용할 수 없습니다.",
     "risk": {
@@ -31632,11 +31633,13 @@
       "intro": "현재 워크스페이스 변경 사항에 대한 다음 아키텍처 리뷰 항목을 해결해 주세요:",
       "context": "맥락",
       "general": "일반",
-      "suggestion": "제안"
+      "suggestion": "제안",
+      "globalIntro": "다음 저장소 전체 아키텍처 리뷰 지적 사항을 해결해 주세요:"
     },
     "mode": {
       "workspace": "작업 공간",
-      "branches": "브랜치 비교"
+      "branches": "브랜치 비교",
+      "global": "전체 스캔"
     },
     "branchCompare": {
       "baseLabel": "기준 브랜치",
@@ -31668,6 +31671,33 @@
       "refNotFound": "Git 브랜치 또는 커밋을 찾을 수 없습니다: {{ref}}",
       "snapshotFailed": "Git diff 스냅샷 수집에 실패했습니다: {{detail}}",
       "parseFailed": "AI 아키텍처 리뷰 출력 파싱에 실패했습니다: {{detail}}"
+    },
+    "globalScan": {
+      "emptyTitle": "저장소 전체 아키텍처 스캔",
+      "emptyDescription": "모듈 의존성, 순환 참조, 높은 결합도 핫스팟을 분석하고 전체 아키텍처 건전성 리포트를 생성합니다.",
+      "emptyCta": "전체 스캔 실행",
+      "collecting": "저장소 모듈과 의존성을 스캔하는 중...",
+      "noFiles": "이 워크스페이스에서 분석 가능한 소스 파일을 찾을 수 없습니다.",
+      "healthTitle": "아키텍처 건전성",
+      "statsFiles": "파일",
+      "statsModules": "모듈",
+      "statsLines": "줄 수",
+      "statsCycles": "순환",
+      "sampledHint": "전체 {{total}}개 파일 중 모듈별로 균등 샘플링한 {{scanned}}개 소스 파일을 분석했습니다.",
+      "modulesTitle": "모듈 아키텍처",
+      "fanInOut": "수신 {{in}} · 발신 {{out}}",
+      "upstreamModules": "의존 대상",
+      "downstreamModules": "호출 측",
+      "keyFiles": "핵심 파일",
+      "cyclesTitle": "순환 의존성",
+      "hotspotsTitle": "아키텍처 핫스팟",
+      "entrypointsTitle": "진입점",
+      "manifestsTitle": "매니페스트",
+      "hotspotHub": "허브",
+      "hotspotLarge": "대형 파일",
+      "hotspotHighCoupling": "높은 결합도",
+      "fileMetric": "{{lines}}줄 · 수신 {{fanIn}}",
+      "hotspotMetric": "{{lines}}줄 · {{fanIn}}/{{fanOut}}"
     }
   }
 }

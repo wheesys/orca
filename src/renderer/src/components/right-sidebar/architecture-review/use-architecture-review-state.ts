@@ -4,12 +4,6 @@ import { useAppStore } from '@/store/index'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
 import type { ArchitectureReviewFileChange } from '../../../../../shared/architecture-review/architecture-review-types'
 import {
-  getRepoExecutionHostId,
-  LOCAL_EXECUTION_HOST_ID
-} from '../../../../../shared/execution-host/execution-host'
-import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
-import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
-import {
   formatArchitectureReviewError,
   formatArchitectureSnapshotError
 } from './architecture-review-labels'
@@ -17,9 +11,12 @@ import {
   EMPTY_ENTRY,
   architectureReviewCacheKey,
   compareSelectionByWorktree,
+  deriveArchitectureWorkspaceMeta,
+  isEmptyArchitectureSnapshot,
   modeByWorktree,
   openArchitectureFileAtLine,
   openArchitectureFileDiff,
+  resolveArchitectureRefreshTarget,
   reviewCacheByKey,
   seedCompareBranchDefaults,
   type ArchitectureReviewEntryState,
@@ -48,20 +45,17 @@ export function useArchitectureReviewState() {
   const requestSeqRef = useRef(0)
 
   const worktreeId = activeWorktreeId ?? ''
-  const repoId = repo?.id ?? null
-  const repoHostId = repo ? getRepoExecutionHostId(repo) : LOCAL_EXECUTION_HOST_ID
-  const scope = parseWorkspaceKey(worktreeId)
-  const isFolder = scope?.type === 'folder' || (repo ? isFolderRepo(repo) : false)
-  const isRemote = Boolean(
-    worktree &&
-    (worktree.hostId?.startsWith('ssh:') ||
-      worktree.hostId?.startsWith('runtime:') ||
-      (repo && getRepoExecutionHostId(repo) !== 'local'))
-  )
-  const worktreePath = worktree?.path ?? ''
-  const isLocalGitWorkspace = Boolean(worktreeId && worktreePath && !isFolder && !isRemote)
+  const {
+    repoId,
+    repoHostId,
+    isFolder,
+    isRemote,
+    worktreePath,
+    isLocalWorkspace,
+    isLocalGitWorkspace
+  } = deriveArchitectureWorkspaceMeta(worktreeId, worktree, repo)
   const mode: ArchitectureReviewMode = worktreeId
-    ? (modeByWorktree.get(worktreeId) ?? 'workspace')
+    ? (modeByWorktree.get(worktreeId) ?? (isFolder ? 'global' : 'workspace'))
     : 'workspace'
   const activeKey = worktreeId ? architectureReviewCacheKey(worktreeId, mode) : ''
   const entry = activeKey ? (reviewCacheByKey.get(activeKey) ?? EMPTY_ENTRY) : EMPTY_ENTRY
@@ -146,23 +140,19 @@ export function useArchitectureReviewState() {
 
   const refresh = useCallback(
     async (options?: { baseRef?: string; targetRef?: string; mode?: ArchitectureReviewMode }) => {
-      if (!worktreeId || !worktreePath || !isLocalGitWorkspace) {
+      if (!worktreeId || !worktreePath || !isLocalWorkspace) {
         return
       }
-      const targetMode = options?.mode ?? modeByWorktree.get(worktreeId) ?? 'workspace'
-      const targetKey = architectureReviewCacheKey(worktreeId, targetMode)
-      const current = reviewCacheByKey.get(targetKey) ?? EMPTY_ENTRY
-      const storedCompare = compareSelectionByWorktree.get(worktreeId) ?? {}
-      const requestedBaseRef =
-        targetMode === 'branches'
-          ? (options?.baseRef ?? storedCompare.baseRef)
-          : (options?.baseRef ?? current.baseRef)
-      const requestedTargetRef =
-        targetMode === 'branches' ? (options?.targetRef ?? storedCompare.targetRef) : undefined
-
-      if (targetMode === 'branches' && (!requestedBaseRef || !requestedTargetRef)) {
+      const plan = resolveArchitectureRefreshTarget({
+        worktreeId,
+        isFolder,
+        isLocalGitWorkspace,
+        options
+      })
+      if (!plan) {
         return
       }
+      const { targetMode, targetKey, current, requestedBaseRef, requestedTargetRef } = plan
 
       const seq = requestSeqRef.current + 1
       requestSeqRef.current = seq
@@ -181,6 +171,7 @@ export function useArchitectureReviewState() {
 
       const snapshotResult = await window.api.git.collectArchitectureReviewSnapshot({
         worktreePath,
+        scope: targetMode,
         ...(requestedBaseRef ? { baseRef: requestedBaseRef } : {}),
         ...(requestedTargetRef ? { targetRef: requestedTargetRef } : {})
       })
@@ -198,7 +189,7 @@ export function useArchitectureReviewState() {
       }
 
       const snapshot = snapshotResult.snapshot
-      if (snapshot.changedFiles.length === 0) {
+      if (isEmptyArchitectureSnapshot(snapshot)) {
         patchEntry(targetKey, {
           baseRef: snapshot.baseRef,
           snapshot,
@@ -251,7 +242,17 @@ export function useArchitectureReviewState() {
         reviewError: null
       })
     },
-    [isLocalGitWorkspace, patchEntry, repoId, t, uiLocale, worktreeId, worktreePath]
+    [
+      isFolder,
+      isLocalGitWorkspace,
+      isLocalWorkspace,
+      patchEntry,
+      repoId,
+      t,
+      uiLocale,
+      worktreeId,
+      worktreePath
+    ]
   )
 
   const openFileAtLine = useCallback(
@@ -274,6 +275,7 @@ export function useArchitectureReviewState() {
     repoHostId,
     isFolder,
     isRemote,
+    isLocalWorkspace,
     isLocalGitWorkspace,
     mode,
     setMode,

@@ -1,9 +1,13 @@
 import { ipcRenderer } from 'electron'
-import type { ArchitectureReviewSnapshot } from '../../../shared/architecture-review/architecture-review-types'
+import type {
+  ArchitectureReviewScope,
+  ArchitectureReviewSnapshot
+} from '../../../shared/architecture-review/architecture-review-types'
 
 export const architectureReviewGitBridge = {
   collectArchitectureReviewSnapshot: (args: {
     worktreePath: string
+    scope?: ArchitectureReviewScope
     baseRef?: string
     targetRef?: string
     connectionId?: string
