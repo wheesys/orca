@@ -5,28 +5,29 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { searchRuntimeRepoBaseRefs } from '@/runtime/source-control/references/runtime-repo-client'
 import { isRuntimeRepoRefSearchQueryWithinLimit } from '@/runtime/source-control/references/runtime-repo-search-bounds'
-import { findRepoForHost } from '@/store/repos/repo-host-identity'
-import { useAppStateValue, useAppStateViewActive } from '@/store/retained-views/app-state-view'
-import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import { useAppStateViewActive } from '@/store/retained-views/app-state-view'
+import {
+  LOCAL_EXECUTION_HOST_ID,
+  type ExecutionHostId
+} from '../../../../../shared/execution-host/execution-host'
 import { branchRefLabel, branchRefLabels } from '../../../../../shared/git/refs/branch-ref-label'
 
 type ArchitectureReviewBranchPickerProps = {
   repoId: string
+  hostId?: ExecutionHostId
   selectedRef?: string
   onSelect: (branchName: string) => void
 }
 
 export function ArchitectureReviewBranchPicker({
   repoId,
+  hostId,
   selectedRef,
   onSelect
 }: ArchitectureReviewBranchPickerProps): React.JSX.Element {
   const t = useTranslate()
   const viewActive = useAppStateViewActive()
-  const ownerHostId = useAppStateValue((state) => {
-    const repo = findRepoForHost(state.repos, repoId, { settings: state.settings })
-    return repo ? getRepoExecutionHostId(repo) : null
-  })
+  const ownerHostId = hostId ?? LOCAL_EXECUTION_HOST_ID
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<string[]>([])
   const [loading, setLoading] = useState(false)

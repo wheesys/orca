@@ -19,6 +19,7 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
     worktreeId,
     activeGroupId,
     repoId,
+    repoHostId,
     isFolder,
     isRemote,
     isLocalGitWorkspace,
@@ -102,6 +103,7 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
       {mode === 'branches' && repoId && (
         <ArchitectureReviewBranchCompareBar
           repoId={repoId}
+          hostId={repoHostId}
           baseRef={compareSelection.baseRef}
           targetRef={compareSelection.targetRef}
           branchComparison={snapshot?.branchComparison}

@@ -3,7 +3,10 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
 import type { ArchitectureReviewFileChange } from '../../../../../shared/architecture-review/architecture-review-types'
-import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import {
+  getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID
+} from '../../../../../shared/execution-host/execution-host'
 import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import {
@@ -45,6 +48,8 @@ export function useArchitectureReviewState() {
   const requestSeqRef = useRef(0)
 
   const worktreeId = activeWorktreeId ?? ''
+  const repoId = repo?.id ?? null
+  const repoHostId = repo ? getRepoExecutionHostId(repo) : LOCAL_EXECUTION_HOST_ID
   const scope = parseWorkspaceKey(worktreeId)
   const isFolder = scope?.type === 'folder' || (repo ? isFolderRepo(repo) : false)
   const isRemote = Boolean(
@@ -222,7 +227,7 @@ export function useArchitectureReviewState() {
 
       const reviewResult = await window.api.git.generateArchitectureReview({
         worktreePath,
-        ...(repo?.id ? { repoId: repo.id } : {}),
+        ...(repoId ? { repoId } : {}),
         snapshot,
         language: uiLocale
       })
@@ -246,7 +251,7 @@ export function useArchitectureReviewState() {
         reviewError: null
       })
     },
-    [isLocalGitWorkspace, patchEntry, repo?.id, t, uiLocale, worktreeId, worktreePath]
+    [isLocalGitWorkspace, patchEntry, repoId, t, uiLocale, worktreeId, worktreePath]
   )
 
   const openFileAtLine = useCallback(
@@ -265,7 +270,8 @@ export function useArchitectureReviewState() {
     worktreeId,
     worktreePath,
     activeGroupId,
-    repoId: repo?.id ?? null,
+    repoId,
+    repoHostId,
     isFolder,
     isRemote,
     isLocalGitWorkspace,

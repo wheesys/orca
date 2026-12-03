@@ -576,6 +576,7 @@
 2 src/main/ipc/filesystem/search/filesystem-list-files.ts
 2 src/main/ipc/filesystem/search/filesystem-search-file-paths.ts
 1 src/main/ipc/filesystem/search/markdown-documents.ts
+1 src/main/ipc/filesystem/source-control/filesystem-git-architecture-review-handlers.ts # per Refresh click: shares prepareLocalCommitMessageAgentEnv with commit/PR generation; sync read is shell rc lookup only when unset
 1 src/main/ipc/filesystem/source-control/filesystem-git-commit-generation-handlers.ts
 4 src/main/ipc/filesystem/source-control/filesystem-git-diff-handlers.ts
 1 src/main/ipc/filesystem/source-control/filesystem-git-history-handlers.ts

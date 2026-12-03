@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowLeftRight, GitBranch, GitCompare } from 'lucide-react'
 import type { ArchitectureReviewBranchComparison } from '../../../../../shared/architecture-review/architecture-review-types'
+import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -8,6 +9,7 @@ import { ArchitectureReviewBranchPicker } from './ArchitectureReviewBranchPicker
 
 type ArchitectureReviewBranchCompareBarProps = {
   repoId: string
+  hostId: ExecutionHostId
   baseRef?: string
   targetRef?: string
   branchComparison?: ArchitectureReviewBranchComparison
@@ -19,6 +21,7 @@ type ArchitectureReviewBranchCompareBarProps = {
 
 export function ArchitectureReviewBranchCompareBar({
   repoId,
+  hostId,
   baseRef,
   targetRef,
   branchComparison,
@@ -56,6 +59,7 @@ export function ArchitectureReviewBranchCompareBar({
           <PopoverContent align="start" className="w-72">
             <ArchitectureReviewBranchPicker
               repoId={repoId}
+              hostId={hostId}
               selectedRef={trimmedBase}
               onSelect={(branch) => {
                 setBaseOpen(false)
@@ -95,6 +99,7 @@ export function ArchitectureReviewBranchCompareBar({
           <PopoverContent align="start" className="w-72">
             <ArchitectureReviewBranchPicker
               repoId={repoId}
+              hostId={hostId}
               selectedRef={trimmedTarget}
               onSelect={(branch) => {
                 setTargetOpen(false)
