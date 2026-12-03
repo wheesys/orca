@@ -31170,5 +31170,141 @@
     "itemNeedsYou": "Braucht dich",
     "accessContextExpires": "Zugriffsanfrage · {{source}} · Läuft ab in {{left}}",
     "toDo": "Offen"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "Architektur"
+    },
+    "findings": {
+      "copyFailed": "Befunde konnten nicht kopiert werden",
+      "loading": "Architekturrisiken und Schnittstellen werden geprüft...",
+      "empty": "Keine Architekturbefunde für diese Änderungen gemeldet.",
+      "selectedCount": "{{selected}} von {{total}} ausgewählt",
+      "copy": "Kopieren",
+      "sendToAgent": "An Agent senden"
+    },
+    "flows": {
+      "loading": "Ausführungsflüsse und nachgelagerte Integration werden analysiert...",
+      "empty": "Noch keine neuen oder geänderten Ausführungsflüsse erkannt.",
+      "modeFlowchart": "Flussdiagramm",
+      "modeSequence": "Sequenz"
+    },
+    "impact": {
+      "diagramTitle": "Architekturkarte",
+      "changedFiles": "Geänderte Dateien",
+      "upstream": "Vorgelagerte Abhängigkeiten",
+      "noUpstream": "Keine vorgelagerten Importe erkannt.",
+      "downstream": "Nachgelagert betroffen",
+      "noDownstream": "Keine nachgelagerten Aufrufer oder Referenzen gefunden.",
+      "diagramUpstream": "Vorgelagerte Module",
+      "diagramChanged": "Geänderte Module",
+      "diagramDownstream": "Nachgelagerte Module",
+      "moreCount": "+{{count}} weitere",
+      "filesCount": "{{count}} Dateien",
+      "refsCount": "{{count}} Verweise",
+      "focusDiagramTitle": "Dateifokus: {{file}}",
+      "modeModules": "Module",
+      "modeFocus": "Fokus",
+      "clearFocus": "Dateifokus aufheben",
+      "focusFile": "Abhängigkeitsgraph auf diese Datei fokussieren"
+    },
+    "noWorkspace": "Arbeitsbereich auswählen, um Änderungen zu prüfen.",
+    "remoteUnsupported": "Architektur-Review unterstützt derzeit nur lokale Git-Arbeitsbereiche.",
+    "folderUnsupported": "Architektur-Review erfordert einen Git-gestützten Arbeitsbereich.",
+    "workspaceUnsupported": "Architektur-Review ist für diesen Arbeitsbereich nicht verfügbar.",
+    "header": {
+      "title": "Architektur-Review"
+    },
+    "baseRef": {
+      "tooltip": "Mit Basis-Ref vergleichen",
+      "auto": "Auto"
+    },
+    "cancel": "Abbrechen",
+    "refresh": "Aktualisieren",
+    "aiErrorTitle": "KI-Architekturzusammenfassung fehlgeschlagen",
+    "empty": {
+      "title": "Änderungen nach dem Schreiben auf die Festplatte prüfen",
+      "description": "Ordnet vor- und nachgelagerte Referenzen zu, stellt neue Abläufe dar und hebt Architekturrisiken hervor.",
+      "cta": "Architektur-Review starten"
+    },
+    "collecting": "Git-Diff und Referenzen werden gescannt...",
+    "noChanges": "Keine Änderungen gegenüber {{baseRef}} gefunden.",
+    "summary": {
+      "title": "Architektur-Zusammenfassung"
+    },
+    "generating": "Ablaufdiagramme und Architektur-Review werden erstellt...",
+    "tabs": {
+      "impact": "Auswirkung",
+      "flows": "Abläufe",
+      "findings": "Review"
+    },
+    "webUnavailable": "Architektur-Review ist im Web-Client nicht verfügbar.",
+    "risk": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig"
+    },
+    "fileStatus": {
+      "added": "Neu",
+      "modified": "Geänd.",
+      "deleted": "Gel.",
+      "renamed": "Umb."
+    },
+    "flowNodeKind": {
+      "entry": "Einstieg",
+      "new": "Neu",
+      "modified": "Geändert",
+      "downstream": "Nachgelagert",
+      "sideEffect": "Nebeneffekt"
+    },
+    "category": {
+      "architecture": "Architektur",
+      "dataFlow": "Datenfluss",
+      "compatibility": "Kompatibilität",
+      "performance": "Leistung",
+      "missingUpdate": "Fehlendes Update",
+      "security": "Sicherheit"
+    },
+    "prompt": {
+      "intro": "Bitte beheben Sie folgende Architektur-Review-Befunde in den aktuellen Arbeitsbereichsänderungen:",
+      "context": "Kontext",
+      "general": "Allgemein",
+      "suggestion": "Vorschlag"
+    },
+    "mode": {
+      "workspace": "Arbeitsbereich",
+      "branches": "Branches vergleichen"
+    },
+    "branchCompare": {
+      "baseLabel": "Basis-Branch",
+      "selectBase": "Basis wählen",
+      "swap": "Branches tauschen",
+      "targetLabel": "Ziel-Branch",
+      "selectTarget": "Ziel wählen",
+      "compare": "Vergleichen",
+      "sameBranchHint": "Wählen Sie zwei verschiedene Branches zum Vergleichen aus.",
+      "divergence": "+{{ahead}} voraus / -{{behind}} zurück",
+      "searchPlaceholder": "Branches filtern...",
+      "loadingBranches": "Branches werden geladen...",
+      "noBranches": "Keine passenden Branches gefunden.",
+      "emptyTitle": "Zwei Branches auf Architekturunterschiede vergleichen",
+      "emptyDescription": "Wählen Sie oben einen Basis- und einen Ziel-Branch, um betroffene Module, Ablaufänderungen und Merge-Bereitschaft zu bewerten.",
+      "emptyCta": "Branches vergleichen",
+      "noDifferences": "Keine Dateiunterschiede zwischen {{baseRef}} und {{targetRef}} gefunden.",
+      "includesUncommitted": "inkl. nicht committeter Änderungen"
+    },
+    "conclusion": {
+      "title": "Vergleichsfazit",
+      "verdictReady": "Bereit",
+      "verdictCaution": "Prüfung nötig",
+      "verdictBlocked": "Hohes Risiko"
+    },
+    "errors": {
+      "localOnly": "Die Architekturprüfung unterstützt derzeit nur lokale Git-Arbeitsbereiche.",
+      "invalidRef": "Ungültige Git-Branch-Referenz: {{ref}}",
+      "refNotFound": "Git-Branch oder Commit nicht gefunden: {{ref}}",
+      "snapshotFailed": "Git-Diff-Snapshot konnte nicht erfasst werden: {{detail}}",
+      "parseFailed": "KI-Architekturprüfungsausgabe konnte nicht verarbeitet werden: {{detail}}"
+    }
   }
 }

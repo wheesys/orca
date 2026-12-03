@@ -24,6 +24,12 @@ const FILESYSTEM_GIT_PR_GENERATION_CHANNELS = [
   'git:cancelGeneratePullRequestFields'
 ] as const
 
+const FILESYSTEM_GIT_ARCHITECTURE_REVIEW_CHANNELS = [
+  'git:collectArchitectureReviewSnapshot',
+  'git:generateArchitectureReview',
+  'git:cancelGenerateArchitectureReview'
+] as const
+
 const FILESYSTEM_GIT_URL_CHANNELS = ['git:remoteFileUrl', 'git:remoteCommitUrl'] as const
 
 function clearChannels(channels: readonly string[]): void {
@@ -59,6 +65,13 @@ export function registerLazyFilesystemSecondaryHandlers(context: FilesystemHandl
     const { registerFilesystemGitPullRequestGenerationHandlers } =
       await import('./source-control/filesystem-git-pull-request-generation-handlers')
     registerFilesystemGitPullRequestGenerationHandlers(context, ipc)
+  })
+
+  clearChannels(FILESYSTEM_GIT_ARCHITECTURE_REVIEW_CHANNELS)
+  registerLazyIpcHandleGroup(FILESYSTEM_GIT_ARCHITECTURE_REVIEW_CHANNELS, async (ipc) => {
+    const { registerFilesystemGitArchitectureReviewHandlers } =
+      await import('./source-control/filesystem-git-architecture-review-handlers')
+    registerFilesystemGitArchitectureReviewHandlers(context, ipc)
   })
 
   clearChannels(FILESYSTEM_GIT_URL_CHANNELS)

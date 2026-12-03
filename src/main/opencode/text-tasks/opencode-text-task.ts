@@ -27,6 +27,7 @@ export async function runOpenCodeTextTask(input: {
   spawnAgent: SpawnSourceControlAgent
   shouldExecute?: () => boolean
   legacyVariantFlag?: boolean
+  timeoutMs?: number
 }): Promise<InternalTextGenerationResult> {
   const task = input.plan.openCodeTask
   if (!task || input.plan.stdinPayload === null) {
@@ -35,9 +36,10 @@ export async function runOpenCodeTextTask(input: {
       ...textGenerationFailure('agentCouldNotStart', { label: input.plan.label })
     }
   }
+  const timeoutMs = input.timeoutMs ?? SOURCE_CONTROL_GENERATION_TIMEOUT_MS
   const canceled = new AbortController()
   // WSL runtime preparation counts against this deadline too; it is not a separate budget.
-  const deadline = AbortSignal.timeout(SOURCE_CONTROL_GENERATION_TIMEOUT_MS)
+  const deadline = AbortSignal.timeout(timeoutMs)
   const signal = AbortSignal.any([canceled.signal, deadline])
   const cancel = () => canceled.abort()
   const lane = localGenerationLaneKey(input.operation, input.target.cwd, input.target.laneId)
@@ -68,7 +70,7 @@ export async function runOpenCodeTextTask(input: {
             distro,
             env: input.target.env,
             commandEnv: input.plan.env,
-            timeoutMs: SOURCE_CONTROL_GENERATION_TIMEOUT_MS,
+            timeoutMs,
             shouldExecute: input.shouldExecute
           },
           { spawnAgent: input.spawnAgent }
@@ -98,7 +100,7 @@ export async function runOpenCodeTextTask(input: {
       success: false,
       ...(deadline.aborted
         ? textGenerationFailure('timedOut', {
-            seconds: SOURCE_CONTROL_GENERATION_TIMEOUT_MS / 1000
+            seconds: Math.round(timeoutMs / 1000)
           })
         : textGenerationFailure(
             error instanceof OpenCodeTextTaskError && error.stage === 'session'

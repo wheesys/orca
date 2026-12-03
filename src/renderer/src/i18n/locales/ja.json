@@ -30762,5 +30762,141 @@
     "itemNeedsYou": "要対応",
     "accessContextExpires": "アクセスリクエスト · {{source}} · 残り {{left}}",
     "toDo": "要対応"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "アーキテクチャ"
+    },
+    "findings": {
+      "copyFailed": "指摘事項のコピーに失敗しました",
+      "loading": "アーキテクチャ上のリスクと契約をレビューしています...",
+      "empty": "これらの変更に対するアーキテクチャ上の指摘はありません。",
+      "selectedCount": "{{total}} 件中 {{selected}} 件選択",
+      "copy": "コピー",
+      "sendToAgent": "Agent に送信"
+    },
+    "flows": {
+      "loading": "実行フローと下流の統合を分析しています...",
+      "empty": "新規または変更された実行フローはまだ検出されていません。",
+      "modeFlowchart": "フロー図",
+      "modeSequence": "シーケンス図"
+    },
+    "impact": {
+      "diagramTitle": "アーキテクチャ構成図",
+      "changedFiles": "変更ファイル",
+      "upstream": "上流の依存先",
+      "noUpstream": "上流インポートは検出されませんでした。",
+      "downstream": "下流への影響",
+      "noDownstream": "一致する下流の呼び出し元や参照はありません。",
+      "diagramUpstream": "上流モジュール",
+      "diagramChanged": "変更モジュール",
+      "diagramDownstream": "下流影響モジュール",
+      "moreCount": "他 {{count}} 件",
+      "filesCount": "{{count}} ファイル",
+      "refsCount": "{{count}} 件の参照",
+      "focusDiagramTitle": "ファイルフォーカス: {{file}}",
+      "modeModules": "モジュール",
+      "modeFocus": "フォーカス",
+      "clearFocus": "フォーカスを解除",
+      "focusFile": "このファイルに依存図をフォーカス"
+    },
+    "noWorkspace": "変更を確認するワークスペースを選択してください。",
+    "remoteUnsupported": "アーキテクチャレビューは現在ローカル Git ワークスペースのみ対応しています。",
+    "folderUnsupported": "アーキテクチャレビューには Git 管理されたワークスペースが必要です。",
+    "workspaceUnsupported": "このワークスペースではアーキテクチャレビューを利用できません。",
+    "header": {
+      "title": "アーキテクチャレビュー"
+    },
+    "baseRef": {
+      "tooltip": "比較対象のベース ref を選択",
+      "auto": "自動"
+    },
+    "cancel": "キャンセル",
+    "refresh": "更新",
+    "aiErrorTitle": "AI アーキテクチャ要約に失敗しました",
+    "empty": {
+      "title": "ディスクへの書き込み後に変更を検証",
+      "description": "上下流の参照を可視化し、新規実行フローを図解してアーキテクチャ上のリスクを抽出します。",
+      "cta": "アーキテクチャレビューを実行"
+    },
+    "collecting": "Git diff と参照をスキャン中...",
+    "noChanges": "{{baseRef}} に対する変更はありません。",
+    "summary": {
+      "title": "アーキテクチャ要約"
+    },
+    "generating": "フロー図とアーキテクチャレビューを生成中...",
+    "tabs": {
+      "impact": "影響範囲",
+      "flows": "フロー",
+      "findings": "レビュー"
+    },
+    "webUnavailable": "Web クライアントではアーキテクチャレビューを利用できません。",
+    "risk": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "fileStatus": {
+      "added": "追加",
+      "modified": "変更",
+      "deleted": "削除",
+      "renamed": "改名"
+    },
+    "flowNodeKind": {
+      "entry": "入口",
+      "new": "新規",
+      "modified": "変更",
+      "downstream": "下流",
+      "sideEffect": "副作用"
+    },
+    "category": {
+      "architecture": "アーキテクチャ",
+      "dataFlow": "データフロー",
+      "compatibility": "互換性",
+      "performance": "パフォーマンス",
+      "missingUpdate": "更新漏れ",
+      "security": "セキュリティ"
+    },
+    "prompt": {
+      "intro": "現在のワークスペース変更に対する以下のアーキテクチャレビュー指摘に対処してください:",
+      "context": "概要",
+      "general": "全般",
+      "suggestion": "提案"
+    },
+    "mode": {
+      "workspace": "ワークスペース",
+      "branches": "ブランチ比較"
+    },
+    "branchCompare": {
+      "baseLabel": "ベースブランチ",
+      "selectBase": "ベースを選択",
+      "swap": "ブランチを入れ替え",
+      "targetLabel": "ターゲットブランチ",
+      "selectTarget": "ターゲットを選択",
+      "compare": "比較",
+      "sameBranchHint": "比較するには異なる2つのブランチを選択してください。",
+      "divergence": "+{{ahead}} 先行 / -{{behind}} 遅延",
+      "searchPlaceholder": "ブランチを絞り込む...",
+      "loadingBranches": "ブランチを読み込み中...",
+      "noBranches": "一致するブランチが見つかりません。",
+      "emptyTitle": "2つのブランチを比較してアーキテクチャ差分を確認",
+      "emptyDescription": "上でベースとターゲットのブランチを選択すると、影響モジュール・処理フローの変化・マージ判定を表示します。",
+      "emptyCta": "ブランチを比較",
+      "noDifferences": "{{baseRef}} と {{targetRef}} の間にファイル差分はありません。",
+      "includesUncommitted": "未コミットの変更を含む"
+    },
+    "conclusion": {
+      "title": "比較結論",
+      "verdictReady": "問題なし",
+      "verdictCaution": "要注意",
+      "verdictBlocked": "高リスク"
+    },
+    "errors": {
+      "localOnly": "アーキテクチャレビューは現在ローカルの Git ワークスペースのみ対応しています。",
+      "invalidRef": "無効な Git ブランチ参照です: {{ref}}",
+      "refNotFound": "Git ブランチまたはコミットが見つかりません: {{ref}}",
+      "snapshotFailed": "Git 差分スナップショットの収集に失敗しました: {{detail}}",
+      "parseFailed": "AI アーキテクチャレビュー結果の解析に失敗しました: {{detail}}"
+    }
   }
 }

@@ -30765,5 +30765,141 @@
     "itemNeedsYou": "需要你",
     "accessContextExpires": "存取要求 · {{source}} · 將於 {{left}} 後過期",
     "toDo": "待辦"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "架構"
+    },
+    "findings": {
+      "copyFailed": "複製審查建議失敗",
+      "loading": "正在審查架構風險與契約邊界...",
+      "empty": "本次變更未發現架構級風險。",
+      "selectedCount": "已選 {{selected}} / {{total}} 項",
+      "copy": "複製",
+      "sendToAgent": "傳送給代理程式"
+    },
+    "flows": {
+      "loading": "正在分析執行流程與下游整合路徑...",
+      "empty": "尚未識別到新增或修改的執行流程。",
+      "modeFlowchart": "流程圖",
+      "modeSequence": "循序圖"
+    },
+    "impact": {
+      "diagramTitle": "架構分層影響圖",
+      "changedFiles": "變更檔案",
+      "upstream": "上游相依",
+      "noUpstream": "未偵測到上游匯入。",
+      "downstream": "下游受影響檔案",
+      "noDownstream": "未比對到下游呼叫端或引用。",
+      "diagramUpstream": "上游模組",
+      "diagramChanged": "變更模組",
+      "diagramDownstream": "下游受影響模組",
+      "moreCount": "+{{count}} 項",
+      "filesCount": "{{count}} 個檔案",
+      "refsCount": "{{count}} 處引用",
+      "focusDiagramTitle": "單檔聚焦：{{file}}",
+      "modeModules": "模組檢視",
+      "modeFocus": "聚焦檢視",
+      "clearFocus": "清除檔案聚焦",
+      "focusFile": "將相依圖聚焦至此檔案"
+    },
+    "noWorkspace": "請先選擇工作區以檢查變更。",
+    "remoteUnsupported": "架構審查目前僅支援本機 Git 工作區。",
+    "folderUnsupported": "架構審查需要基於 Git 的工作區。",
+    "workspaceUnsupported": "目前工作區不支援架構審查。",
+    "header": {
+      "title": "架構審查"
+    },
+    "baseRef": {
+      "tooltip": "選擇比較基準參照",
+      "auto": "自動"
+    },
+    "cancel": "取消",
+    "refresh": "重新整理",
+    "aiErrorTitle": "AI 架構摘要失敗",
+    "empty": {
+      "title": "於檔案寫入磁碟後檢查變更",
+      "description": "對應上下游引用關係、繪製新增執行流程並標示架構風險。",
+      "cta": "執行架構審查"
+    },
+    "collecting": "正在掃描 Git Diff 與引用...",
+    "noChanges": "相對於 {{baseRef}} 未發現變更。",
+    "summary": {
+      "title": "架構摘要"
+    },
+    "generating": "正在產生流程圖與架構審查...",
+    "tabs": {
+      "impact": "影響範圍",
+      "flows": "執行流程",
+      "findings": "審查建議"
+    },
+    "webUnavailable": "Web 用戶端無法使用架構審查。",
+    "risk": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "fileStatus": {
+      "added": "增",
+      "modified": "改",
+      "deleted": "刪",
+      "renamed": "更名"
+    },
+    "flowNodeKind": {
+      "entry": "入口",
+      "new": "新增",
+      "modified": "修改",
+      "downstream": "下游",
+      "sideEffect": "副作用"
+    },
+    "category": {
+      "architecture": "架構",
+      "dataFlow": "資料流",
+      "compatibility": "相容性",
+      "performance": "效能",
+      "missingUpdate": "遺漏更新",
+      "security": "安全性"
+    },
+    "prompt": {
+      "intro": "請處理以下針對目前工作區變更的架構審查建議：",
+      "context": "背景",
+      "general": "一般",
+      "suggestion": "建議"
+    },
+    "mode": {
+      "workspace": "目前工作區",
+      "branches": "雙分支對比"
+    },
+    "branchCompare": {
+      "baseLabel": "基準分支",
+      "selectBase": "選擇基準分支",
+      "swap": "交換分支",
+      "targetLabel": "目標分支",
+      "selectTarget": "選擇目標分支",
+      "compare": "開始對比",
+      "sameBranchHint": "請選擇兩個不同的分支進行對比。",
+      "divergence": "領先 +{{ahead}} / 落後 -{{behind}}",
+      "searchPlaceholder": "篩選分支...",
+      "loadingBranches": "正在載入分支清單...",
+      "noBranches": "找不到符合的分支。",
+      "emptyTitle": "選擇兩個分支進行架構差異對比",
+      "emptyDescription": "在上方選擇基準分支與目標分支，即可分析受影響模組、流程變化並產出合併結論。",
+      "emptyCta": "對比分支",
+      "noDifferences": "{{baseRef}} 與 {{targetRef}} 之間沒有檔案差異。",
+      "includesUncommitted": "含未提交變更"
+    },
+    "conclusion": {
+      "title": "對比結論",
+      "verdictReady": "可合併",
+      "verdictCaution": "需留意",
+      "verdictBlocked": "高風險"
+    },
+    "errors": {
+      "localOnly": "架構審查目前僅支援本機 Git 工作區。",
+      "invalidRef": "無效的 Git 分支參照：{{ref}}",
+      "refNotFound": "找不到 Git 分支或提交：{{ref}}",
+      "snapshotFailed": "擷取 Git 差異快照失敗：{{detail}}",
+      "parseFailed": "解析 AI 架構審查結果失敗：{{detail}}"
+    }
   }
 }

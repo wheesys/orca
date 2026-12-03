@@ -31592,5 +31592,141 @@
     "itemNeedsYou": "Sizi bekliyor",
     "accessContextExpires": "Erişim isteği · {{source}} · {{left}} içinde sona erer",
     "toDo": "Yapılacak"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "Mimari"
+    },
+    "findings": {
+      "copyFailed": "Bulgular kopyalanamadı",
+      "loading": "Mimari riskler ve sözleşmeler inceleniyor...",
+      "empty": "Bu değişiklikler için mimari bulgu bildirilmedi.",
+      "selectedCount": "{{total}} öğeden {{selected}} tanesi seçili",
+      "copy": "Kopyala",
+      "sendToAgent": "Ajana gönder"
+    },
+    "flows": {
+      "loading": "Yürütme akışları ve alt sistem entegrasyonu analiz ediliyor...",
+      "empty": "Henüz yeni veya değiştirilmiş yürütme akışı belirlenmedi.",
+      "modeFlowchart": "Akış şeması",
+      "modeSequence": "Sıra diyagramı"
+    },
+    "impact": {
+      "diagramTitle": "Mimari Haritası",
+      "changedFiles": "Değişen dosyalar",
+      "upstream": "Üst bağımlılıklar",
+      "noUpstream": "Üst içe aktarım algılanmadı.",
+      "downstream": "Etkilenen alt bileşenler",
+      "noDownstream": "Eşleşen alt çağıran veya referans bulunamadı.",
+      "diagramUpstream": "Üst Modüller",
+      "diagramChanged": "Değişen Modüller",
+      "diagramDownstream": "Etkilenen Alt Modüller",
+      "moreCount": "+{{count}} daha",
+      "filesCount": "{{count}} dosya",
+      "refsCount": "{{count}} başvuru",
+      "focusDiagramTitle": "Dosya Odağı: {{file}}",
+      "modeModules": "Modüller",
+      "modeFocus": "Odak",
+      "clearFocus": "Dosya odağını temizle",
+      "focusFile": "Bağımlılık grafiğini bu dosyaya odakla"
+    },
+    "noWorkspace": "Değişiklikleri incelemek için bir çalışma alanı seçin.",
+    "remoteUnsupported": "Mimari İnceleme şu anda yalnızca yerel Git çalışma alanlarını destekler.",
+    "folderUnsupported": "Mimari İnceleme için Git destekli bir çalışma alanı gerekir.",
+    "workspaceUnsupported": "Bu çalışma alanı için Mimari İnceleme kullanılamıyor.",
+    "header": {
+      "title": "Mimari İnceleme"
+    },
+    "baseRef": {
+      "tooltip": "Temel ref ile karşılaştır",
+      "auto": "oto"
+    },
+    "cancel": "İptal",
+    "refresh": "Yenile",
+    "aiErrorTitle": "Yapay zeka mimari özeti başarısız oldu",
+    "empty": {
+      "title": "Dosyalar diske yazıldıktan sonra değişiklikleri inceleyin",
+      "description": "Üst/alt referansları eşler, yeni yürütme akışlarını diyagramlaştırır ve mimari riskleri vurgular.",
+      "cta": "Mimari İncelemeyi Çalıştır"
+    },
+    "collecting": "Git diff ve referanslar taranıyor...",
+    "noChanges": "{{baseRef}} ile karşılaştırıldığında değişiklik bulunamadı.",
+    "summary": {
+      "title": "Mimari Özet"
+    },
+    "generating": "Akış diyagramları ve mimari inceleme oluşturuluyor...",
+    "tabs": {
+      "impact": "Etki",
+      "flows": "Akışlar",
+      "findings": "İnceleme"
+    },
+    "webUnavailable": "Mimari İnceleme web istemcisinde kullanılamaz.",
+    "risk": {
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük"
+    },
+    "fileStatus": {
+      "added": "E",
+      "modified": "D",
+      "deleted": "S",
+      "renamed": "Y"
+    },
+    "flowNodeKind": {
+      "entry": "Giriş",
+      "new": "Yeni",
+      "modified": "Değiştirildi",
+      "downstream": "Alt akış",
+      "sideEffect": "Yan etki"
+    },
+    "category": {
+      "architecture": "Mimari",
+      "dataFlow": "Veri akışı",
+      "compatibility": "Uyumluluk",
+      "performance": "Performans",
+      "missingUpdate": "Eksik güncelleme",
+      "security": "Güvenlik"
+    },
+    "prompt": {
+      "intro": "Lütfen mevcut çalışma alanı değişikliklerindeki şu mimari inceleme bulgularını ele alın:",
+      "context": "Bağlam",
+      "general": "genel",
+      "suggestion": "Öneri"
+    },
+    "mode": {
+      "workspace": "Çalışma alanı",
+      "branches": "Dalları karşılaştır"
+    },
+    "branchCompare": {
+      "baseLabel": "Temel dal",
+      "selectBase": "Temel seç",
+      "swap": "Dalları değiştir",
+      "targetLabel": "Hedef dal",
+      "selectTarget": "Hedef seç",
+      "compare": "Karşılaştır",
+      "sameBranchHint": "Karşılaştırmak için iki farklı dal seçin.",
+      "divergence": "+{{ahead}} önde / -{{behind}} geride",
+      "searchPlaceholder": "Dalları filtrele...",
+      "loadingBranches": "Dallar yükleniyor...",
+      "noBranches": "Eşleşen dal bulunamadı.",
+      "emptyTitle": "Mimari farkları incelemek için iki dalı karşılaştırın",
+      "emptyDescription": "Etkilenen modülleri, akış değişikliklerini ve birleştirme hazır durumunu görmek için yukarıdan temel ve hedef dal seçin.",
+      "emptyCta": "Dalları karşılaştır",
+      "noDifferences": "{{baseRef}} ile {{targetRef}} arasında dosya farkı bulunamadı.",
+      "includesUncommitted": "commit edilmemiş değişiklikler dahil"
+    },
+    "conclusion": {
+      "title": "Karşılaştırma Sonucu",
+      "verdictReady": "Hazır",
+      "verdictCaution": "Dikkat gerektirir",
+      "verdictBlocked": "Yüksek risk"
+    },
+    "errors": {
+      "localOnly": "Mimari inceleme şu anda yalnızca yerel Git çalışma alanlarını destekliyor.",
+      "invalidRef": "Geçersiz Git dalı referansı: {{ref}}",
+      "refNotFound": "Git dalı veya commit bulunamadı: {{ref}}",
+      "snapshotFailed": "Git diff anlık görüntüsü toplanamadı: {{detail}}",
+      "parseFailed": "Yapay zeka mimari inceleme çıktısı ayrıştırılamadı: {{detail}}"
+    }
   }
 }

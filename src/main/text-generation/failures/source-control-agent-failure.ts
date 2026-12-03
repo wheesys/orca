@@ -104,6 +104,7 @@ const EMPTY_RESULT_FAILURES = {
 } as const
 
 const UNCODED_EMPTY_RESULT_NAMES = {
+  'architecture-review': 'architecture review',
   'branch-name': 'branch name',
   'conversation-name': 'chat name',
   'dictation-cleanup': 'cleanup',
@@ -116,6 +117,7 @@ export function emptyResultFailure(
   detail?: string | null
 ): TextGenerationFailureFields {
   if (
+    operation === 'architecture-review' ||
     operation === 'branch-name' ||
     operation === 'conversation-name' ||
     operation === 'dictation-cleanup' ||

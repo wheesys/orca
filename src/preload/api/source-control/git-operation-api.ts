@@ -21,6 +21,11 @@ import type { HostedReviewProvider } from '../../../shared/source-control/hosted
 import type { ResolvedSourceControlAiGenerationParams } from '../../../shared/source-control/ai/source-control-ai-operation-resolution'
 import type { SourceControlAiSettings } from '../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import type { TextGenerationFailureFields } from '../../../shared/text-generation/text-generation-failure-copy'
+import type {
+  ArchitectureReviewSnapshot,
+  CollectArchitectureReviewSnapshotResult,
+  GenerateArchitectureReviewResult
+} from '../../../shared/architecture-review/architecture-review-types'
 
 export type GitOperationApi = {
   appendGitignore: (args: { worktreePath: string; folderName: string }) => Promise<boolean>
@@ -153,6 +158,26 @@ export type GitOperationApi = {
       } & TextGenerationFailureFields)
   >
   cancelGeneratePullRequestFields: (args: {
+    worktreePath: string
+    connectionId?: string
+  }) => Promise<void>
+  collectArchitectureReviewSnapshot: (args: {
+    worktreePath: string
+    baseRef?: string
+    targetRef?: string
+    connectionId?: string
+  }) => Promise<CollectArchitectureReviewSnapshotResult>
+  generateArchitectureReview: (args: {
+    worktreePath: string
+    repoId?: string
+    snapshot: ArchitectureReviewSnapshot
+    language?: string
+    connectionId?: string
+    sourceControlAiResolvedParams?: ResolvedSourceControlAiGenerationParams
+    sourceControlAi?: SourceControlAiSettings
+    agentCmdOverrides?: Partial<Record<TuiAgent, string>>
+  }) => Promise<GenerateArchitectureReviewResult>
+  cancelGenerateArchitectureReview: (args: {
     worktreePath: string
     connectionId?: string
   }) => Promise<void>

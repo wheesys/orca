@@ -50,6 +50,7 @@ export type RemoteCommitMessageExecResult = {
 export type TextGenerationOperation =
   | 'commit-message'
   | 'pull-request-fields'
+  | 'architecture-review'
   | 'branch-name'
   | 'jira-issue-summary'
   | 'conversation-name'

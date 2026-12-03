@@ -26,9 +26,11 @@ import type {
   GitHistoryOptions,
   GitHistoryResult
 } from '../../../shared/git/history/git-history-types'
+import { architectureReviewGitBridge } from './architecture-review-git-bridge'
 import type { PreloadApi } from '../../api-types'
 
 type AbortArgs = { worktreePath: string; connectionId?: string } & GitAbortOperationRequest
+type WorktreeConnectionArgs = { worktreePath: string; connectionId?: string }
 
 export const gitApi = {
   status: (args: {
@@ -223,10 +225,8 @@ export const gitApi = {
     worktreePath?: string
     connectionId?: string
   }) => ipcRenderer.invoke('git:discoverCommitMessageModels', args),
-  cancelGenerateCommitMessage: (args: {
-    worktreePath: string
-    connectionId?: string
-  }): Promise<void> => ipcRenderer.invoke('git:cancelGenerateCommitMessage', args),
+  cancelGenerateCommitMessage: (args: WorktreeConnectionArgs): Promise<void> =>
+    ipcRenderer.invoke('git:cancelGenerateCommitMessage', args),
   generatePullRequestFields: (args: {
     worktreePath: string
     worktreeId?: string
@@ -242,10 +242,9 @@ export const gitApi = {
     sourceControlAi?: unknown
     agentCmdOverrides?: Record<string, string>
   }) => ipcRenderer.invoke('git:generatePullRequestFields', args),
-  cancelGeneratePullRequestFields: (args: {
-    worktreePath: string
-    connectionId?: string
-  }): Promise<void> => ipcRenderer.invoke('git:cancelGeneratePullRequestFields', args),
+  cancelGeneratePullRequestFields: (args: WorktreeConnectionArgs): Promise<void> =>
+    ipcRenderer.invoke('git:cancelGeneratePullRequestFields', args),
+  ...architectureReviewGitBridge,
   stage: (args: { worktreePath: string; filePath: string; connectionId?: string }): Promise<void> =>
     ipcRenderer.invoke('git:stage', args),
   resolveConflict: (args: {

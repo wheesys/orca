@@ -31675,5 +31675,141 @@
     "itemNeedsYou": "Te necesita",
     "accessContextExpires": "Solicitud de acceso · {{source}} · Caduca en {{left}}",
     "toDo": "Pendiente"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "Arquitectura"
+    },
+    "findings": {
+      "copyFailed": "Error al copiar los hallazgos",
+      "loading": "Revisando riesgos de arquitectura y contratos...",
+      "empty": "No se informaron hallazgos de arquitectura para estos cambios.",
+      "selectedCount": "{{selected}} de {{total}} seleccionados",
+      "copy": "Copiar",
+      "sendToAgent": "Enviar al agente"
+    },
+    "flows": {
+      "loading": "Analizando flujos de ejecución e integración descendente...",
+      "empty": "Aún no se identificaron flujos de ejecución nuevos o modificados.",
+      "modeFlowchart": "Diagrama de flujo",
+      "modeSequence": "Secuencia"
+    },
+    "impact": {
+      "diagramTitle": "Mapa de arquitectura",
+      "changedFiles": "Archivos modificados",
+      "upstream": "Dependencias ascendentes",
+      "noUpstream": "No se detectaron importaciones ascendentes.",
+      "downstream": "Afectados descendentes",
+      "noDownstream": "No coincidieron invocadores o referencias descendentes.",
+      "diagramUpstream": "Módulos ascendentes",
+      "diagramChanged": "Módulos modificados",
+      "diagramDownstream": "Módulos descendentes",
+      "moreCount": "+{{count}} más",
+      "filesCount": "{{count}} archivos",
+      "refsCount": "{{count}} refs",
+      "focusDiagramTitle": "Enfoque de archivo: {{file}}",
+      "modeModules": "Módulos",
+      "modeFocus": "Enfoque",
+      "clearFocus": "Limpiar enfoque de archivo",
+      "focusFile": "Enfocar el gráfico de dependencias en este archivo"
+    },
+    "noWorkspace": "Selecciona un espacio de trabajo para inspeccionar cambios.",
+    "remoteUnsupported": "La revisión de arquitectura solo admite espacios de trabajo Git locales por ahora.",
+    "folderUnsupported": "La revisión de arquitectura requiere un espacio de trabajo respaldado por Git.",
+    "workspaceUnsupported": "La revisión de arquitectura no está disponible para este espacio de trabajo.",
+    "header": {
+      "title": "Revisión de arquitectura"
+    },
+    "baseRef": {
+      "tooltip": "Comparar contra referencia base",
+      "auto": "auto"
+    },
+    "cancel": "Cancelar",
+    "refresh": "Actualizar",
+    "aiErrorTitle": "Falló el resumen de arquitectura con IA",
+    "empty": {
+      "title": "Inspecciona los cambios tras escribirse en disco",
+      "description": "Mapea referencias ascendentes y descendentes, diagrama nuevos flujos y resalta riesgos arquitectónicos.",
+      "cta": "Ejecutar revisión de arquitectura"
+    },
+    "collecting": "Escaneando diff de Git y referencias...",
+    "noChanges": "No se encontraron cambios respecto a {{baseRef}}.",
+    "summary": {
+      "title": "Resumen arquitectónico"
+    },
+    "generating": "Generando diagramas de flujo y revisión arquitectónica...",
+    "tabs": {
+      "impact": "Impacto",
+      "flows": "Flujos",
+      "findings": "Revisión"
+    },
+    "webUnavailable": "La revisión de arquitectura no está disponible en el cliente web.",
+    "risk": {
+      "high": "Alto",
+      "medium": "Medio",
+      "low": "Bajo"
+    },
+    "fileStatus": {
+      "added": "A",
+      "modified": "M",
+      "deleted": "E",
+      "renamed": "R"
+    },
+    "flowNodeKind": {
+      "entry": "Entrada",
+      "new": "Nuevo",
+      "modified": "Modificado",
+      "downstream": "Descendente",
+      "sideEffect": "Efecto secundario"
+    },
+    "category": {
+      "architecture": "Arquitectura",
+      "dataFlow": "Flujo de datos",
+      "compatibility": "Compatibilidad",
+      "performance": "Rendimiento",
+      "missingUpdate": "Actualización faltante",
+      "security": "Seguridad"
+    },
+    "prompt": {
+      "intro": "Por favor, aborda los siguientes hallazgos de revisión de arquitectura en los cambios actuales:",
+      "context": "Contexto",
+      "general": "general",
+      "suggestion": "Sugerencia"
+    },
+    "mode": {
+      "workspace": "Espacio de trabajo",
+      "branches": "Comparar ramas"
+    },
+    "branchCompare": {
+      "baseLabel": "Rama base",
+      "selectBase": "Seleccionar base",
+      "swap": "Intercambiar ramas",
+      "targetLabel": "Rama destino",
+      "selectTarget": "Seleccionar destino",
+      "compare": "Comparar",
+      "sameBranchHint": "Selecciona dos ramas diferentes para comparar.",
+      "divergence": "+{{ahead}} adelante / -{{behind}} atrás",
+      "searchPlaceholder": "Filtrar ramas...",
+      "loadingBranches": "Cargando ramas...",
+      "noBranches": "No se encontraron ramas coincidentes.",
+      "emptyTitle": "Compara dos ramas para revisar diferencias arquitectónicas",
+      "emptyDescription": "Selecciona una rama base y una rama destino arriba para mapear módulos afectados, cambios de flujo y estado para fusión.",
+      "emptyCta": "Comparar ramas",
+      "noDifferences": "No se encontraron diferencias de archivos entre {{baseRef}} y {{targetRef}}.",
+      "includesUncommitted": "incluye cambios sin confirmar"
+    },
+    "conclusion": {
+      "title": "Conclusión de la comparación",
+      "verdictReady": "Listo",
+      "verdictCaution": "Requiere atención",
+      "verdictBlocked": "Alto riesgo"
+    },
+    "errors": {
+      "localOnly": "La revisión de arquitectura actualmente solo admite espacios de trabajo Git locales.",
+      "invalidRef": "Referencia de rama Git no válida: {{ref}}",
+      "refNotFound": "No se encontró la rama o el commit de Git: {{ref}}",
+      "snapshotFailed": "Error al recopilar la instantánea de diferencias Git: {{detail}}",
+      "parseFailed": "Error al analizar la salida de la revisión de arquitectura de IA: {{detail}}"
+    }
   }
 }

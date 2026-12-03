@@ -31530,5 +31530,141 @@
     "itemNeedsYou": "확인 필요",
     "accessContextExpires": "액세스 요청 · {{source}} · {{left}} 후 만료",
     "toDo": "할 일"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "아키텍처"
+    },
+    "findings": {
+      "copyFailed": "리뷰 항목 복사에 실패했습니다",
+      "loading": "아키텍처 위험과 계약을 검토하는 중...",
+      "empty": "이 변경 사항에 대한 아키텍처 지적 사항이 없습니다.",
+      "selectedCount": "{{total}}개 중 {{selected}}개 선택됨",
+      "copy": "복사",
+      "sendToAgent": "에이전트에 보내기"
+    },
+    "flows": {
+      "loading": "실행 흐름과 하위 통합을 분석하는 중...",
+      "empty": "새로 추가되거나 수정된 실행 흐름이 아직 확인되지 않았습니다.",
+      "modeFlowchart": "플로우차트",
+      "modeSequence": "시퀀스"
+    },
+    "impact": {
+      "diagramTitle": "아키텍처 계층 맵",
+      "changedFiles": "변경된 파일",
+      "upstream": "상위 의존성",
+      "noUpstream": "상위 import가 감지되지 않았습니다.",
+      "downstream": "하위 영향 대상",
+      "noDownstream": "일치하는 하위 호출자 또는 참조가 없습니다.",
+      "diagramUpstream": "상위 모듈",
+      "diagramChanged": "변경된 모듈",
+      "diagramDownstream": "하위 영향 모듈",
+      "moreCount": "+{{count}}개 더",
+      "filesCount": "{{count}}개 파일",
+      "refsCount": "{{count}}건 참조",
+      "focusDiagramTitle": "파일 포커스: {{file}}",
+      "modeModules": "모듈",
+      "modeFocus": "포커스",
+      "clearFocus": "파일 포커스 해제",
+      "focusFile": "이 파일에 의존성 그래프 포커스"
+    },
+    "noWorkspace": "변경 사항을 검사할 워크스페이스를 선택하세요.",
+    "remoteUnsupported": "아키텍처 리뷰는 현재 로컬 Git 워크스페이스만 지원합니다.",
+    "folderUnsupported": "아키텍처 리뷰에는 Git 기반 워크스페이스가 필요합니다.",
+    "workspaceUnsupported": "이 워크스페이스에서는 아키텍처 리뷰를 사용할 수 없습니다.",
+    "header": {
+      "title": "아키텍처 리뷰"
+    },
+    "baseRef": {
+      "tooltip": "기준 ref와 비교",
+      "auto": "자동"
+    },
+    "cancel": "취소",
+    "refresh": "새로고침",
+    "aiErrorTitle": "AI 아키텍처 요약 실패",
+    "empty": {
+      "title": "디스크에 저장된 변경 사항 검사",
+      "description": "상·하위 참조를 매핑하고 새로운 실행 흐름을 다이어그램으로 그리며 아키텍처 위험을 강조합니다.",
+      "cta": "아키텍처 리뷰 실행"
+    },
+    "collecting": "Git diff 및 참조 스캔 중...",
+    "noChanges": "{{baseRef}} 대비 변경 사항이 없습니다.",
+    "summary": {
+      "title": "아키텍처 요약"
+    },
+    "generating": "흐름 다이어그램 및 아키텍처 리뷰 생성 중...",
+    "tabs": {
+      "impact": "영향 범위",
+      "flows": "실행 흐름",
+      "findings": "리뷰"
+    },
+    "webUnavailable": "웹 클라이언트에서는 아키텍처 리뷰를 사용할 수 없습니다.",
+    "risk": {
+      "high": "높음",
+      "medium": "보통",
+      "low": "낮음"
+    },
+    "fileStatus": {
+      "added": "추가",
+      "modified": "수정",
+      "deleted": "삭제",
+      "renamed": "이름변경"
+    },
+    "flowNodeKind": {
+      "entry": "진입",
+      "new": "신규",
+      "modified": "수정",
+      "downstream": "하위",
+      "sideEffect": "부수 효과"
+    },
+    "category": {
+      "architecture": "아키텍처",
+      "dataFlow": "데이터 흐름",
+      "compatibility": "호환성",
+      "performance": "성능",
+      "missingUpdate": "누락된 업데이트",
+      "security": "보안"
+    },
+    "prompt": {
+      "intro": "현재 워크스페이스 변경 사항에 대한 다음 아키텍처 리뷰 항목을 해결해 주세요:",
+      "context": "맥락",
+      "general": "일반",
+      "suggestion": "제안"
+    },
+    "mode": {
+      "workspace": "작업 공간",
+      "branches": "브랜치 비교"
+    },
+    "branchCompare": {
+      "baseLabel": "기준 브랜치",
+      "selectBase": "기준 선택",
+      "swap": "브랜치 전환",
+      "targetLabel": "대상 브랜치",
+      "selectTarget": "대상 선택",
+      "compare": "비교",
+      "sameBranchHint": "비교할 서로 다른 두 브랜치를 선택하세요.",
+      "divergence": "+{{ahead}} 앞섬 / -{{behind}} 뒤처짐",
+      "searchPlaceholder": "브랜치 필터링...",
+      "loadingBranches": "브랜치 목록 불러오는 중...",
+      "noBranches": "일치하는 브랜치가 없습니다.",
+      "emptyTitle": "두 브랜치를 비교하여 아키텍처 차이를 검토하세요",
+      "emptyDescription": "위에서 기준 및 대상 브랜치를 선택하면 영향받는 모듈, 흐름 변화 및 병합 결론을 분석합니다.",
+      "emptyCta": "브랜치 비교",
+      "noDifferences": "{{baseRef}}와(과) {{targetRef}} 사이에 파일 차이가 없습니다.",
+      "includesUncommitted": "커밋되지 않은 변경 포함"
+    },
+    "conclusion": {
+      "title": "비교 결론",
+      "verdictReady": "병합 가능",
+      "verdictCaution": "주의 필요",
+      "verdictBlocked": "고위험"
+    },
+    "errors": {
+      "localOnly": "아키텍처 리뷰는 현재 로컬 Git 작업 공간만 지원합니다.",
+      "invalidRef": "유효하지 않은 Git 브랜치 참조입니다: {{ref}}",
+      "refNotFound": "Git 브랜치 또는 커밋을 찾을 수 없습니다: {{ref}}",
+      "snapshotFailed": "Git diff 스냅샷 수집에 실패했습니다: {{detail}}",
+      "parseFailed": "AI 아키텍처 리뷰 출력 파싱에 실패했습니다: {{detail}}"
+    }
   }
 }

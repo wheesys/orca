@@ -31227,5 +31227,141 @@
     "itemNeedsYou": "需要你",
     "accessContextExpires": "访问请求 · {{source}} · {{left}} 后过期",
     "toDo": "待办"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "架构"
+    },
+    "findings": {
+      "copyFailed": "复制审查建议失败",
+      "loading": "正在审查架构风险与契约边界...",
+      "empty": "本次变更未发现架构级风险。",
+      "selectedCount": "已选 {{selected}} / {{total}} 项",
+      "copy": "复制",
+      "sendToAgent": "发送给智能体"
+    },
+    "flows": {
+      "loading": "正在分析执行流转与下游集成路径...",
+      "empty": "暂未识别到新增或修改的执行流程。",
+      "modeFlowchart": "流程图",
+      "modeSequence": "时序图"
+    },
+    "impact": {
+      "diagramTitle": "架构分层影响图",
+      "changedFiles": "变更文件",
+      "upstream": "上游依赖",
+      "noUpstream": "未检测到上游导入。",
+      "downstream": "下游受影响文件",
+      "noDownstream": "未匹配到下游调用方或引用。",
+      "diagramUpstream": "上游模块",
+      "diagramChanged": "变更模块",
+      "diagramDownstream": "下游受影响模块",
+      "moreCount": "+{{count}} 项",
+      "filesCount": "{{count}} 个文件",
+      "refsCount": "{{count}} 处引用",
+      "focusDiagramTitle": "单文件聚焦：{{file}}",
+      "modeModules": "模块视图",
+      "modeFocus": "聚焦视图",
+      "clearFocus": "清除文件聚焦",
+      "focusFile": "将依赖图聚焦到此文件"
+    },
+    "noWorkspace": "请先选择一个工作区以检查变更。",
+    "remoteUnsupported": "架构审查目前仅支持本地 Git 工作区。",
+    "folderUnsupported": "架构审查需要基于 Git 的工作区。",
+    "workspaceUnsupported": "当前工作区暂不支持架构审查。",
+    "header": {
+      "title": "架构审查"
+    },
+    "baseRef": {
+      "tooltip": "选择对比基线分支或提交",
+      "auto": "自动"
+    },
+    "cancel": "取消",
+    "refresh": "刷新",
+    "aiErrorTitle": "AI 架构总结失败",
+    "empty": {
+      "title": "在代码落盘后检查整体架构变更",
+      "description": "梳理上下游引用关系、绘制新增代码流转图并标记潜在架构风险。",
+      "cta": "运行架构审查"
+    },
+    "collecting": "正在扫描 Git Diff 与上下游引用...",
+    "noChanges": "相对 {{baseRef}} 未检测到变更。",
+    "summary": {
+      "title": "架构总结"
+    },
+    "generating": "正在生成流程流转图与架构审查...",
+    "tabs": {
+      "impact": "影响范围",
+      "flows": "流转流程",
+      "findings": "审查建议"
+    },
+    "webUnavailable": "Web 客户端暂不支持架构审查。",
+    "risk": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "fileStatus": {
+      "added": "增",
+      "modified": "改",
+      "deleted": "删",
+      "renamed": "重命名"
+    },
+    "flowNodeKind": {
+      "entry": "入口",
+      "new": "新增",
+      "modified": "修改",
+      "downstream": "下游",
+      "sideEffect": "副作用"
+    },
+    "category": {
+      "architecture": "架构",
+      "dataFlow": "数据流",
+      "compatibility": "兼容性",
+      "performance": "性能",
+      "missingUpdate": "遗漏更新",
+      "security": "安全"
+    },
+    "prompt": {
+      "intro": "请处理以下针对当前工作区变更的架构审查建议：",
+      "context": "上下文",
+      "general": "全局",
+      "suggestion": "建议"
+    },
+    "mode": {
+      "workspace": "当前工作区",
+      "branches": "双分支对比"
+    },
+    "branchCompare": {
+      "baseLabel": "基准分支",
+      "selectBase": "选择基准分支",
+      "swap": "交换分支",
+      "targetLabel": "目标分支",
+      "selectTarget": "选择目标分支",
+      "compare": "开始对比",
+      "sameBranchHint": "请选择两个不同的分支进行对比。",
+      "divergence": "领先 +{{ahead}} / 落后 -{{behind}}",
+      "searchPlaceholder": "筛选分支...",
+      "loadingBranches": "正在加载分支列表...",
+      "noBranches": "未找到匹配的分支。",
+      "emptyTitle": "选择两个分支进行架构差异对比",
+      "emptyDescription": "在上方选择基准分支与目标分支，即可分析受影响模块、流程变化并给出合并结论。",
+      "emptyCta": "对比分支",
+      "noDifferences": "{{baseRef}} 与 {{targetRef}} 之间没有文件差异。",
+      "includesUncommitted": "含未提交改动"
+    },
+    "conclusion": {
+      "title": "对比结论",
+      "verdictReady": "建议通过",
+      "verdictCaution": "需关注",
+      "verdictBlocked": "高风险"
+    },
+    "errors": {
+      "localOnly": "架构审查目前仅支持本地 Git 工作区。",
+      "invalidRef": "无效的 Git 分支引用：{{ref}}",
+      "refNotFound": "未找到 Git 分支或提交：{{ref}}",
+      "snapshotFailed": "采集 Git 差异快照失败：{{detail}}",
+      "parseFailed": "解析 AI 架构审查结果失败：{{detail}}"
+    }
   }
 }

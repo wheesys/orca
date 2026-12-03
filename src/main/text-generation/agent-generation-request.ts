@@ -48,11 +48,12 @@ export async function runGenerationRequest(input: {
   operation: TextGenerationOperation
   spawnAgent: SpawnSourceControlAgent
   shouldExecute?: () => boolean
+  timeoutMs?: number
 }): Promise<InternalTextGenerationResult> {
   const params = {
     ...input.params,
     backslash: commandBackslashMode(input.target),
-    toolFree: input.operation === 'dictation-cleanup'
+    toolFree: input.operation === 'dictation-cleanup' || input.operation === 'architecture-review'
   }
   const prompt =
     input.operation === 'conversation-name'
@@ -103,7 +104,8 @@ export async function runGenerationRequest(input: {
             spawnAgent: input.spawnAgent,
             shouldExecute: input.shouldExecute,
             legacyVariantFlag:
-              input.params.agentId === 'opencode' && input.operation !== 'jira-issue-summary'
+              input.params.agentId === 'opencode' && input.operation !== 'jira-issue-summary',
+            timeoutMs: input.timeoutMs
           })
         : runLocalPlanForAgent({
             agentId: input.params.agentId,
@@ -111,7 +113,8 @@ export async function runGenerationRequest(input: {
             target: input.target,
             operation: input.operation,
             spawnAgent: input.spawnAgent,
-            shouldExecute: input.shouldExecute
+            shouldExecute: input.shouldExecute,
+            timeoutMs: input.timeoutMs
           })
   let result = await runClaudeGenerationAttempts({
     agentId: input.params.agentId,
@@ -181,6 +184,7 @@ export async function runGenerationRequest(input: {
     !result.success ||
     !isCustomAgentId(input.params.agentId) ||
     input.operation === 'pull-request-fields' ||
+    input.operation === 'architecture-review' ||
     input.operation === 'jira-issue-summary' ||
     input.operation === 'bot-suggestions'
   ) {

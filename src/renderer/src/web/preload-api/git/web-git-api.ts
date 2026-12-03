@@ -1,5 +1,6 @@
 import { createGitCommitActionsApi } from './web-git-commit-actions-api'
 import { createGitHistoryApi } from './web-git-history-api'
+import { createWebArchitectureReviewGitApi } from './web-architecture-review-git-api'
 import type { PreloadApi } from '../../../../../preload/api-types'
 import { callAbortableRuntimeEnvironment } from '../../../runtime/rpc/calls/abortable-runtime-environment-call'
 import { toRuntimeWorktreeSelector } from '../../../runtime/rpc/targets/runtime-worktree-selector'
@@ -253,6 +254,7 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
       )
     }),
     cancelGeneratePullRequestFields: () => Promise.resolve(),
+    ...createWebArchitectureReviewGitApi(),
     stage: async ({ worktreePath, filePath }) => mutateGitPath('git.stage', worktreePath, filePath),
     resolveConflict: async ({ worktreePath, filePath, resolution }) =>
       resolveGitConflict(worktreePath, filePath, resolution),

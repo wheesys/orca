@@ -40,6 +40,7 @@ export function normalizeRightSidebarRoute(
     tab === 'workspaces' ||
     tab === 'pr-checks' ||
     tab === 'source-control' ||
+    tab === 'architecture-review' ||
     tab === 'checks' ||
     tab === 'ports' ||
     tab === 'bot-activity' ||

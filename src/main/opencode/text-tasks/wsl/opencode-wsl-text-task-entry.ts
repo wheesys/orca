@@ -25,6 +25,7 @@ const request = lazyZodSchema(() =>
       .enum([
         'commit-message',
         'pull-request-fields',
+        'architecture-review',
         'branch-name',
         'jira-issue-summary',
         'conversation-name',

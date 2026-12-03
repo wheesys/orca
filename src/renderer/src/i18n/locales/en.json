@@ -32102,5 +32102,141 @@
       "earlierSuffix": "(earlier note)",
       "fromSuffix": "(note from {{clock}})"
     }
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "Architecture"
+    },
+    "findings": {
+      "copyFailed": "Failed to copy findings",
+      "loading": "Reviewing architectural risks and contracts...",
+      "empty": "No architectural findings reported for these changes.",
+      "selectedCount": "{{selected}} of {{total}} selected",
+      "copy": "Copy",
+      "sendToAgent": "Send to agent"
+    },
+    "flows": {
+      "loading": "Analyzing execution flows and downstream integration...",
+      "empty": "No new or modified execution flows were identified yet.",
+      "modeFlowchart": "Flowchart",
+      "modeSequence": "Sequence"
+    },
+    "impact": {
+      "diagramTitle": "Architecture Map",
+      "changedFiles": "Changed files",
+      "upstream": "Upstream dependencies",
+      "noUpstream": "No upstream imports detected.",
+      "downstream": "Downstream affected",
+      "noDownstream": "No downstream callers or references matched.",
+      "diagramUpstream": "Upstream Modules",
+      "diagramChanged": "Changed Modules",
+      "diagramDownstream": "Downstream Modules",
+      "moreCount": "+{{count}} more",
+      "focusDiagramTitle": "File Focus: {{file}}",
+      "modeModules": "Modules",
+      "modeFocus": "Focus",
+      "clearFocus": "Clear file focus",
+      "focusFile": "Focus dependency graph on this file",
+      "filesCount": "{{count}} files",
+      "refsCount": "{{count}} refs"
+    },
+    "noWorkspace": "Select a workspace to inspect changes.",
+    "remoteUnsupported": "Architecture Review currently supports local Git workspaces only.",
+    "folderUnsupported": "Architecture Review requires a Git-backed workspace.",
+    "workspaceUnsupported": "Architecture Review is unavailable for this workspace.",
+    "header": {
+      "title": "Architecture Review"
+    },
+    "baseRef": {
+      "tooltip": "Compare against base ref",
+      "auto": "auto"
+    },
+    "cancel": "Cancel",
+    "refresh": "Refresh",
+    "aiErrorTitle": "AI architecture summary failed",
+    "empty": {
+      "title": "Inspect changes after files are written to disk",
+      "description": "Maps upstream/downstream references, diagrams new execution flows, and highlights architectural risks.",
+      "cta": "Run Architecture Review"
+    },
+    "collecting": "Scanning git diff and references...",
+    "noChanges": "No changes found against {{baseRef}}.",
+    "summary": {
+      "title": "Architectural Summary"
+    },
+    "generating": "Generating flow diagrams and architectural review...",
+    "tabs": {
+      "impact": "Impact",
+      "flows": "Flows",
+      "findings": "Review"
+    },
+    "webUnavailable": "Architecture Review is unavailable in the web client.",
+    "risk": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "fileStatus": {
+      "added": "A",
+      "modified": "M",
+      "deleted": "D",
+      "renamed": "R"
+    },
+    "flowNodeKind": {
+      "entry": "Entry",
+      "new": "New",
+      "modified": "Modified",
+      "downstream": "Downstream",
+      "sideEffect": "Side effect"
+    },
+    "category": {
+      "architecture": "Architecture",
+      "dataFlow": "Data flow",
+      "compatibility": "Compatibility",
+      "performance": "Performance",
+      "missingUpdate": "Missing update",
+      "security": "Security"
+    },
+    "prompt": {
+      "intro": "Please address the following architecture review findings on the current workspace changes:",
+      "context": "Context",
+      "general": "general",
+      "suggestion": "Suggestion"
+    },
+    "mode": {
+      "workspace": "Workspace",
+      "branches": "Compare branches"
+    },
+    "branchCompare": {
+      "baseLabel": "Base branch",
+      "selectBase": "Select base",
+      "swap": "Swap branches",
+      "targetLabel": "Target branch",
+      "selectTarget": "Select target",
+      "compare": "Compare",
+      "sameBranchHint": "Select two different branches to compare.",
+      "divergence": "+{{ahead}} ahead / -{{behind}} behind",
+      "searchPlaceholder": "Filter branches...",
+      "loadingBranches": "Loading branches...",
+      "noBranches": "No matching branches found.",
+      "emptyTitle": "Compare two branches to review architectural differences",
+      "emptyDescription": "Select a base and target branch above to map impacted modules, flow changes, and merge readiness.",
+      "emptyCta": "Compare Branches",
+      "noDifferences": "No file differences found between {{baseRef}} and {{targetRef}}.",
+      "includesUncommitted": "includes uncommitted"
+    },
+    "conclusion": {
+      "title": "Comparison Conclusion",
+      "verdictReady": "Ready",
+      "verdictCaution": "Needs attention",
+      "verdictBlocked": "High risk"
+    },
+    "errors": {
+      "localOnly": "Architecture Review currently supports local Git workspaces only.",
+      "invalidRef": "Invalid Git branch reference: {{ref}}",
+      "refNotFound": "Git branch or commit not found: {{ref}}",
+      "snapshotFailed": "Failed to collect Git diff snapshot: {{detail}}",
+      "parseFailed": "Failed to parse AI architecture review output: {{detail}}"
+    }
   }
 }

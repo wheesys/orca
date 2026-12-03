@@ -31665,5 +31665,141 @@
     "itemNeedsYou": "À traiter",
     "accessContextExpires": "Demande d’accès · {{source}} · Expire dans {{left}}",
     "toDo": "À faire"
+  },
+  "architectureReview": {
+    "tab": {
+      "title": "Architecture"
+    },
+    "findings": {
+      "copyFailed": "Échec de la copie des constats",
+      "loading": "Analyse des risques d’architecture et des contrats...",
+      "empty": "Aucun constat architectural signalé pour ces modifications.",
+      "selectedCount": "{{selected}} sur {{total}} sélectionnés",
+      "copy": "Copier",
+      "sendToAgent": "Envoyer à l’agent"
+    },
+    "flows": {
+      "loading": "Analyse des flux d’exécution et de l’intégration en aval...",
+      "empty": "Aucun flux d’exécution nouveau ou modifié identifié pour le moment.",
+      "modeFlowchart": "Organigramme",
+      "modeSequence": "Séquence"
+    },
+    "impact": {
+      "diagramTitle": "Carte d’architecture",
+      "changedFiles": "Fichiers modifiés",
+      "upstream": "Dépendances en amont",
+      "noUpstream": "Aucun import en amont détecté.",
+      "downstream": "Impacts en aval",
+      "noDownstream": "Aucun appelant ou référence en aval trouvé.",
+      "diagramUpstream": "Modules en amont",
+      "diagramChanged": "Modules modifiés",
+      "diagramDownstream": "Modules en aval",
+      "moreCount": "+{{count}} autres",
+      "filesCount": "{{count}} fichiers",
+      "refsCount": "{{count}} réfs",
+      "focusDiagramTitle": "Focus fichier : {{file}}",
+      "modeModules": "Modules",
+      "modeFocus": "Focus",
+      "clearFocus": "Effacer le focus fichier",
+      "focusFile": "Centrer le graphe de dépendances sur ce fichier"
+    },
+    "noWorkspace": "Sélectionnez un espace de travail pour inspecter les modifications.",
+    "remoteUnsupported": "La revue d’architecture prend uniquement en charge les espaces Git locaux.",
+    "folderUnsupported": "La revue d’architecture nécessite un espace de travail Git.",
+    "workspaceUnsupported": "La revue d’architecture est indisponible pour cet espace de travail.",
+    "header": {
+      "title": "Revue d’architecture"
+    },
+    "baseRef": {
+      "tooltip": "Comparer par rapport à la ref de base",
+      "auto": "auto"
+    },
+    "cancel": "Annuler",
+    "refresh": "Actualiser",
+    "aiErrorTitle": "Échec du résumé d’architecture par IA",
+    "empty": {
+      "title": "Inspecter les modifications après écriture sur disque",
+      "description": "Cartographie les références amont/aval, schématise les nouveaux flux et signale les risques d’architecture.",
+      "cta": "Lancer la revue d’architecture"
+    },
+    "collecting": "Analyse du diff Git et des références...",
+    "noChanges": "Aucune modification par rapport à {{baseRef}}.",
+    "summary": {
+      "title": "Résumé architectural"
+    },
+    "generating": "Génération des diagrammes de flux et de la revue...",
+    "tabs": {
+      "impact": "Impact",
+      "flows": "Flux",
+      "findings": "Revue"
+    },
+    "webUnavailable": "La revue d’architecture est indisponible dans le client web.",
+    "risk": {
+      "high": "Élevé",
+      "medium": "Moyen",
+      "low": "Faible"
+    },
+    "fileStatus": {
+      "added": "A",
+      "modified": "M",
+      "deleted": "S",
+      "renamed": "R"
+    },
+    "flowNodeKind": {
+      "entry": "Entrée",
+      "new": "Nouveau",
+      "modified": "Modifié",
+      "downstream": "Aval",
+      "sideEffect": "Effet de bord"
+    },
+    "category": {
+      "architecture": "Architecture",
+      "dataFlow": "Flux de données",
+      "compatibility": "Compatibilité",
+      "performance": "Performance",
+      "missingUpdate": "Mise à jour manquante",
+      "security": "Sécurité"
+    },
+    "prompt": {
+      "intro": "Veuillez traiter les constats de revue d’architecture suivants sur les modifications actuelles :",
+      "context": "Contexte",
+      "general": "général",
+      "suggestion": "Suggestion"
+    },
+    "mode": {
+      "workspace": "Espace de travail",
+      "branches": "Comparer des branches"
+    },
+    "branchCompare": {
+      "baseLabel": "Branche de base",
+      "selectBase": "Choisir la base",
+      "swap": "Inverser les branches",
+      "targetLabel": "Branche cible",
+      "selectTarget": "Choisir la cible",
+      "compare": "Comparer",
+      "sameBranchHint": "Sélectionnez deux branches différentes à comparer.",
+      "divergence": "+{{ahead}} en avance / -{{behind}} en retard",
+      "searchPlaceholder": "Filtrer les branches...",
+      "loadingBranches": "Chargement des branches...",
+      "noBranches": "Aucune branche correspondante.",
+      "emptyTitle": "Comparez deux branches pour analyser les différences d’architecture",
+      "emptyDescription": "Sélectionnez ci-dessus une branche de base et une branche cible pour cartographier les modules impactés, les flux et la préparation à la fusion.",
+      "emptyCta": "Comparer les branches",
+      "noDifferences": "Aucune différence de fichier entre {{baseRef}} et {{targetRef}}.",
+      "includesUncommitted": "inclut les modifications non validées"
+    },
+    "conclusion": {
+      "title": "Conclusion de la comparaison",
+      "verdictReady": "Prêt",
+      "verdictCaution": "Attention requise",
+      "verdictBlocked": "Risque élevé"
+    },
+    "errors": {
+      "localOnly": "La revue d’architecture prend actuellement uniquement en charge les espaces Git locaux.",
+      "invalidRef": "Référence de branche Git invalide : {{ref}}",
+      "refNotFound": "Branche ou commit Git introuvable : {{ref}}",
+      "snapshotFailed": "Échec de la collecte de l’instantané Git diff : {{detail}}",
+      "parseFailed": "Échec de l’analyse de la sortie de revue d’architecture IA : {{detail}}"
+    }
   }
 }
