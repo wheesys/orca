@@ -1,0 +1,271 @@
+name: Fork Multi-Platform Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag name (defaults to v<package.version>-fork when omitted)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.repository != 'stablyai/orca'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            os: macos-15
+            arch: arm64
+          - platform: macos-x64
+            os: macos-15-intel
+            arch: x64
+          - platform: linux-x64
+            os: ubuntu-24.04
+            arch: x64
+          - platform: windows-x64
+            os: windows-2022
+            arch: x64
+
+    steps:
+      - name: Enable parallel Windows checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          git config --global checkout.workers 0
+          echo 'TrackFileAccess=false' >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-atspi-2.0 at-spi2-core xclip xdotool rpm
+
+      - name: Ensure Rust toolchain on Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            rustup toolchain install stable --profile minimal
+            rustup default stable
+          fi
+          cargo --version
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v2
+        with:
+          install: false
+
+      - name: Setup Node.js
+        id: setup-node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          check-latest: true
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - name: Use external node-gyp on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npm install -g node-gyp@11.5.0
+          echo "npm_config_node_gyp=$(npm root -g)/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 15
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: pnpm install --frozen-lockfile --cpu=current,x64,arm64
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: pnpm install --frozen-lockfile
+
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 15
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build internal packages (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if [ -d node_modules/bun ]; then
+            pnpm rebuild bun
+          fi
+          pnpm run --if-present build:packages
+
+      - name: Prepare Windows Electron native runtime
+        if: runner.os == 'Windows'
+        uses: ./.github/actions/prepare-native-runtime
+        with:
+          native-runtime: electron
+          node-version: ${{ steps.setup-node.outputs.node-version }}
+
+      - name: Install mobile dependencies
+        uses: ./.github/actions/install-mobile-dependencies
+
+      - name: Prepare Linux native helpers
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/prepare-wayland-clipboard
+        with:
+          save-cache: 'true'
+
+      - name: Build app
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          ORCA_BACKGROUND_LAUNCH: '1'
+          JOBS: ${{ runner.os == 'Windows' && 'max' || '' }}
+        run: pnpm run build:release
+
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          ORCA_BACKGROUND_LAUNCH: '1'
+        run: |
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
+          mkdir -p release-out
+          cp dist/*.dmg dist/*.zip release-out/
+          ls -lh release-out/
+
+      - name: Package Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          ORCA_BACKGROUND_LAUNCH: '1'
+        run: |
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb rpm --x64 --publish never
+          mkdir -p release-out
+          cp dist/*.AppImage dist/*.deb dist/*.rpm release-out/
+          ls -lh release-out/
+
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          ORCA_BACKGROUND_LAUNCH: '1'
+        run: |
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --win --x64 --publish never
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path release-out | Out-Null
+          Copy-Item dist/*.exe release-out/
+          Get-ChildItem release-out/
+
+      - name: Upload platform release assets
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.platform }}
+          path: release-out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: always() && github.repository != 'stablyai/orca' && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout package metadata
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: package.json
+          persist-credentials: false
+
+      - name: Download all platform assets
+        uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create or update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          elif [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="v$(node -p "require('./package.json').version")-fork"
+          fi
+
+          shopt -s nullglob
+          ASSETS=(release-assets/*)
+          if [ "${#ASSETS[@]}" -eq 0 ]; then
+            echo "::error::No release assets downloaded into release-assets/"
+            exit 1
+          fi
+          ls -lh "${ASSETS[@]}"
+
+          NOTES=$(cat <<'EOF'
+          ## Orca Fork Release — Architecture Review & Two-Branch Comparison
+
+          ### Highlights
+          - **Architecture Review** right-sidebar panel for local Git repositories:
+            - Interactive 3-tier **Layered Architecture Map** & **Single-File Focus** view
+            - **Flows** diagrams (Mermaid Flowchart / Sequence toggle)
+            - AI **Findings** with one-click **Send to agent**
+          - **Two-Branch Comparison** (`baseRef` ↔ `targetRef`):
+            - Live uncommitted local working-tree changes included alongside branch commits
+            - Structured merge-readiness conclusion (`ready` / `caution` / `blocked`)
+            - Exact two-branch file diffs
+          - **Localization**: Full translations across all 11 supported locales (`en`, `zh`, `zh-Hant`, `ja`, `ko`, `de`, `es`, `fr`, `pt`, `ru`, `tr`)
+
+          ### Platform Artifacts
+          - **macOS**: `arm64` & `x64` (`.dmg` / `.zip`)
+          - **Linux**: `x64` (`.AppImage` / `.deb` / `.rpm`)
+          - **Windows**: `x64` NSIS installer (`.exe`)
+
+          > **Note:** These are unsigned community/fork builds. On macOS, if Gatekeeper blocks launch, run: `xattr -cr /Applications/Orca.app`.
+          EOF
+          )
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --repo "$GITHUB_REPOSITORY" --title "Orca $TAG" --notes "$NOTES"
+          fi
