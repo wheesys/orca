@@ -31699,6 +31699,14 @@
       "hotspotHighCoupling": "높은 결합도",
       "fileMetric": "{{lines}}줄 · 수신 {{fanIn}}",
       "hotspotMetric": "{{lines}}줄 · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "AI 심층 분석",
+      "description": "정적 스캔이 완료되었습니다(0 토큰). 필요할 때만 AI를 실행하여 요약, 흐름도 및 리뷰 지적 사항을 생성할 수 있습니다.",
+      "cta": "AI 분석 실행",
+      "regenerate": "AI 분석 다시 생성",
+      "flowsEmptyHint": "AI 분석을 실행하면 이 스캔의 실행 흐름도를 생성할 수 있습니다.",
+      "findingsEmptyHint": "AI 분석을 실행하면 이 스캔의 아키텍처 위험 지적 사항을 생성할 수 있습니다."
     }
   }
 }

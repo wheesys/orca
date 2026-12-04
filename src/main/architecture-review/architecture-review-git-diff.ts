@@ -11,8 +11,8 @@ import {
   normalizeSnapshotRelPath
 } from './architecture-review-path-filters'
 
-export const MAX_DIFF_PATCH_CHARS = 24_000
-export const MAX_DIFF_PER_FILE_CHARS = 2_500
+export const MAX_DIFF_PATCH_CHARS = 12_000
+export const MAX_DIFF_PER_FILE_CHARS = 1_500
 
 const FORBIDDEN_REF_CHARS = '~^:?*[\\'
 

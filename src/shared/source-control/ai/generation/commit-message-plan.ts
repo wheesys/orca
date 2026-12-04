@@ -49,6 +49,7 @@ export type CommitMessagePlanInput = {
   agentArgs?: string
   /** The prompt is the user's own words, not a repo task: the agent gets no tools where its CLI allows. */
   toolFree?: boolean
+  isolatedSystemPrompt?: string
 }
 
 export type CommitMessagePlan<Argument = string> = {
@@ -206,6 +207,7 @@ export function planCommitMessageGeneration(
     strictMcp: options.strictMcp,
     legacyToolPolicy: options.legacyToolPolicy,
     toolFree: input.toolFree,
+    isolatedSystemPrompt: input.isolatedSystemPrompt,
     userArgs: [...prefixArgs, ...recipeArgs]
   })
   // Replace singleton values rather than stack them: yargs arrays crash CLIs such as OpenCode model.split.

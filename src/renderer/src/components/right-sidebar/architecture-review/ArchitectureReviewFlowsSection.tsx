@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Loader2, Workflow } from 'lucide-react'
+import { Loader2, Sparkles, Workflow } from 'lucide-react'
 import {
   buildFlowMermaidDiagram,
   buildFlowSequenceDiagram
@@ -8,6 +8,7 @@ import type { ArchitectureReviewFlow } from '../../../../../shared/architecture-
 import MermaidBlock from '@/components/editor/diagrams/MermaidBlock'
 import { useMermaidDiagramExpand } from '@/components/editor/diagrams/use-mermaid-diagram-expand'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -17,7 +18,9 @@ type FlowDiagramMode = 'flowchart' | 'sequence'
 
 type ArchitectureReviewFlowsSectionProps = {
   flows: readonly ArchitectureReviewFlow[]
+  hasReport: boolean
   generatingReport: boolean
+  onGenerateAi: () => void
   onOpenFile: (relativePath: string, line?: number) => void
 }
 
@@ -95,7 +98,9 @@ function FlowCard({
 
 export function ArchitectureReviewFlowsSection({
   flows,
+  hasReport,
   generatingReport,
+  onGenerateAi,
   onOpenFile
 }: ArchitectureReviewFlowsSectionProps): React.JSX.Element {
   const t = useTranslate()
@@ -113,6 +118,23 @@ export function ArchitectureReviewFlowsSection({
             'Analyzing execution flows and downstream integration...'
           )}
         </span>
+      </div>
+    )
+  }
+
+  if (!hasReport) {
+    return (
+      <div className="flex flex-col items-start gap-2.5 rounded-lg border border-border bg-card p-3">
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'architectureReview.aiCard.flowsEmptyHint',
+            'Run AI analysis to generate execution flow diagrams for this scan.'
+          )}
+        </p>
+        <Button type="button" variant="secondary" size="toolbar" onClick={onGenerateAi}>
+          <Sparkles className="size-3" />
+          <span>{t('architectureReview.aiCard.cta', 'Run AI Analysis')}</span>
+        </Button>
       </div>
     )
   }

@@ -4,7 +4,7 @@ import type {
   ArchitectureReviewSnapshot
 } from './architecture-review-types'
 
-const MAX_DIGEST_CHARS = 22_000
+const MAX_DIGEST_CHARS = 10_000
 
 export function formatGlobalScanDigest(
   scan: ArchitectureReviewGlobalScan,
@@ -19,9 +19,12 @@ export function formatGlobalScanDigest(
   if (scan.modules.length > 0) {
     sections.push(
       '',
-      'Modules (top by architectural weight):',
-      ...scan.modules.map((m) => {
-        const keyList = m.keyFiles.map((k) => `${k.path}(in=${k.fanIn},${k.lines}L)`).join(', ')
+      'Modules (top 20 by architectural weight):',
+      ...scan.modules.slice(0, 20).map((m) => {
+        const keyList = m.keyFiles
+          .slice(0, 3)
+          .map((k) => `${k.path}(in=${k.fanIn},${k.lines}L)`)
+          .join(', ')
         return `- ${m.id}: files=${m.fileCount}, lines=${m.totalLines}, fanIn=${m.fanIn}, fanOut=${m.fanOut}, key=[${keyList}]`
       })
     )
@@ -30,7 +33,7 @@ export function formatGlobalScanDigest(
     sections.push(
       '',
       'Top Cross-Module Dependencies:',
-      ...scan.moduleEdges.slice(0, 40).map((e) => `- ${e.fromModule} -> ${e.toModule} (${e.count})`)
+      ...scan.moduleEdges.slice(0, 25).map((e) => `- ${e.fromModule} -> ${e.toModule} (${e.count})`)
     )
   }
   if (scan.cycles.length > 0) {
@@ -44,9 +47,9 @@ export function formatGlobalScanDigest(
     sections.push(
       '',
       'Hotspots:',
-      ...scan.hotspots.map(
-        (h) => `- [${h.reason}] ${h.path} (${h.lines}L, fanIn=${h.fanIn}, fanOut=${h.fanOut})`
-      )
+      ...scan.hotspots
+        .slice(0, 10)
+        .map((h) => `- [${h.reason}] ${h.path} (${h.lines}L, fanIn=${h.fanIn}, fanOut=${h.fanOut})`)
     )
   }
   if (manifestSnippets.length > 0) {
@@ -69,7 +72,6 @@ export function buildGlobalScanPromptSections(
   contextLines: string[]
   digestSection: string[]
 } {
-  const scan = snapshot.globalScan!
   const patch =
     diffBudgetChars === undefined
       ? snapshot.diffPatch
@@ -85,35 +87,11 @@ export function buildGlobalScanPromptSections(
   ]
 
   const contextLines = [
-    `Scan mode: global-scan`,
-    `Branch: ${snapshot.branch ?? '(none / folder workspace)'}`,
-    `Repository stats: ${scan.totalFiles} total files, ${scan.scannedCodeFiles} scanned code files${scan.truncated ? ' (evenly sampled)' : ''}, ${scan.totalModules} modules, ${scan.totalLines} lines`,
-    `Manifests: ${scan.manifests.length > 0 ? scan.manifests.join(', ') : '(none)'}`,
-    `Entrypoints: ${scan.entrypoints.length > 0 ? scan.entrypoints.join(', ') : '(none)'}`,
-    `Detected module cycles: ${scan.cycles.length > 0 ? scan.cycles.map((c) => c.join(' -> ')).join(' | ') : '(none)'}`
+    'Scan mode: global-scan',
+    `Branch: ${snapshot.branch ?? '(none / folder workspace)'}`
   ]
 
   const digestSection = [
-    'Top modules:',
-    scan.modules.length > 0
-      ? scan.modules
-          .slice(0, 20)
-          .map(
-            (m) =>
-              `- ${m.id}: ${m.fileCount} files, ${m.totalLines} lines, fanIn=${m.fanIn}, fanOut=${m.fanOut}`
-          )
-          .join('\n')
-      : '(none)',
-    '',
-    'Top hotspots:',
-    scan.hotspots.length > 0
-      ? scan.hotspots
-          .map(
-            (h) => `- [${h.reason}] ${h.path} (${h.lines}L, fanIn=${h.fanIn}, fanOut=${h.fanOut})`
-          )
-          .join('\n')
-      : '(none)',
-    '',
     'Global structural digest & manifests:',
     '```text',
     patch || '(empty scan digest)',

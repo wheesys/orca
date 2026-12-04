@@ -30931,6 +30931,14 @@
       "hotspotHighCoupling": "高結合",
       "fileMetric": "{{lines}}行 · 被参照 {{fanIn}}",
       "hotspotMetric": "{{lines}}行 · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "AI 詳細分析",
+      "description": "静的スキャンが完了しました（0 トークン）。必要に応じて AI を実行し、概要・フロー図・レビュー指摘を生成できます。",
+      "cta": "AI 分析を実行",
+      "regenerate": "AI 分析を再生成",
+      "flowsEmptyHint": "AI 分析を実行すると、このスキャンの実行フロー図を生成できます。",
+      "findingsEmptyHint": "AI 分析を実行すると、このスキャンのアーキテクチャリスク指摘を生成できます。"
     }
   }
 }

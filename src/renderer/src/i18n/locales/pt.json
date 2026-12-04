@@ -32266,6 +32266,14 @@
       "hotspotHighCoupling": "Alto acoplamento",
       "fileMetric": "{{lines}}L · ent {{fanIn}}",
       "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "Análise profunda com IA",
+      "description": "A varredura estática está pronta (0 tokens). Execute a IA sob demanda para gerar o resumo, diagramas de fluxo e apontamentos.",
+      "cta": "Executar análise IA",
+      "regenerate": "Gerar análise IA novamente",
+      "flowsEmptyHint": "Execute a análise de IA para gerar diagramas de fluxo de execução.",
+      "findingsEmptyHint": "Execute a análise de IA para gerar apontamentos de risco arquitetural."
     }
   }
 }

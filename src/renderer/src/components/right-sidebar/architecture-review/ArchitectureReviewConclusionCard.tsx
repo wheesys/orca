@@ -1,17 +1,21 @@
 import React from 'react'
+import { Loader2, RefreshCw, Sparkles } from 'lucide-react'
 import type {
   ArchitectureReviewConclusionVerdict,
   ArchitectureReviewReport,
   ArchitectureReviewScope
 } from '../../../../../shared/architecture-review/architecture-review-types'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { conclusionVerdictLabel } from './architecture-review-labels'
 
 type ArchitectureReviewConclusionCardProps = {
-  report: ArchitectureReviewReport
+  report: ArchitectureReviewReport | null
   scope?: ArchitectureReviewScope
   agentLabel?: string
+  generatingReport: boolean
+  onGenerateAi: () => void
 }
 
 const VERDICT_BADGE_VARIANT: Record<
@@ -26,9 +30,49 @@ const VERDICT_BADGE_VARIANT: Record<
 export function ArchitectureReviewConclusionCard({
   report,
   scope,
-  agentLabel
+  agentLabel,
+  generatingReport,
+  onGenerateAi
 }: ArchitectureReviewConclusionCardProps): React.JSX.Element {
   const t = useTranslate()
+
+  if (generatingReport) {
+    return (
+      <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground">
+        <Loader2 className="size-3.5 shrink-0 animate-spin" />
+        <span>
+          {t(
+            'architectureReview.generating',
+            'Generating flow diagrams and architectural review...'
+          )}
+        </span>
+      </div>
+    )
+  }
+
+  if (!report) {
+    return (
+      <div className="rounded-lg border border-border bg-card p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+            <Sparkles className="size-3.5 text-muted-foreground" />
+            {t('architectureReview.aiCard.title', 'AI Deep Analysis')}
+          </span>
+          <Button type="button" variant="default" size="toolbar" onClick={onGenerateAi}>
+            <Sparkles className="size-3" />
+            <span>{t('architectureReview.aiCard.cta', 'Run AI Analysis')}</span>
+          </Button>
+        </div>
+        <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+          {t(
+            'architectureReview.aiCard.description',
+            'Static scan is ready (0 tokens). Run AI on demand for summary, flow diagrams, and review findings.'
+          )}
+        </p>
+      </div>
+    )
+  }
+
   const conclusion = report.conclusion
 
   return (
@@ -48,6 +92,16 @@ export function ArchitectureReviewConclusionCard({
             </Badge>
           )}
           {agentLabel && <Badge variant="outline">{agentLabel}</Badge>}
+          <Button
+            type="button"
+            variant="ghost-muted"
+            size="icon-xs"
+            onClick={onGenerateAi}
+            aria-label={t('architectureReview.aiCard.regenerate', 'Regenerate AI analysis')}
+            title={t('architectureReview.aiCard.regenerate', 'Regenerate AI analysis')}
+          >
+            <RefreshCw className="size-3" />
+          </Button>
         </div>
       </div>
 

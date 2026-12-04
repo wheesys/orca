@@ -32423,6 +32423,14 @@
       "hotspotHighCoupling": "High coupling",
       "fileMetric": "{{lines}}L · in {{fanIn}}",
       "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "AI Deep Analysis",
+      "description": "Static scan is ready (0 tokens). Run AI on demand for summary, flow diagrams, and review findings.",
+      "cta": "Run AI Analysis",
+      "regenerate": "Regenerate AI analysis",
+      "flowsEmptyHint": "Run AI analysis to generate execution flow diagrams for this scan.",
+      "findingsEmptyHint": "Run AI analysis to generate architectural risk findings for this scan."
     }
   },
   "workspaceCleanup": {

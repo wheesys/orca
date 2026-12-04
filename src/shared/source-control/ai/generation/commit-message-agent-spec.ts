@@ -66,6 +66,7 @@ export type CommitMessageAgentSpec = {
     /** Claude only: the tool-policy syntax older CLIs accept. */
     legacyToolPolicy?: boolean
     toolFree?: boolean
+    isolatedSystemPrompt?: string
     userArgs?: readonly string[]
   }) => (string | T)[]
   /** User recipe args replace generated singleton alias groups; repeats make yargs parse arrays and crash. Default: model flag only. */

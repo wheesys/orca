@@ -33,6 +33,7 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
     entry,
     setBaseRef,
     refresh,
+    generateAiReport,
     cancel,
     openFileAtLine,
     openFileDiff
@@ -177,25 +178,13 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
 
             {snapshot && hasSnapshotContent && (
               <>
-                {report ? (
-                  <ArchitectureReviewConclusionCard
-                    report={report}
-                    scope={snapshot.scope}
-                    agentLabel={entry.agentLabel}
-                  />
-                ) : (
-                  entry.generatingReport && (
-                    <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-xs text-muted-foreground">
-                      <Loader2 className="size-3.5 shrink-0 animate-spin" />
-                      <span>
-                        {t(
-                          'architectureReview.generating',
-                          'Generating flow diagrams and architectural review...'
-                        )}
-                      </span>
-                    </div>
-                  )
-                )}
+                <ArchitectureReviewConclusionCard
+                  report={report}
+                  scope={snapshot.scope}
+                  agentLabel={entry.agentLabel}
+                  generatingReport={entry.generatingReport}
+                  onGenerateAi={() => void generateAiReport()}
+                />
 
                 <div className="grid grid-cols-3 gap-1 rounded-md border border-border bg-background p-0.5">
                   <button
@@ -258,7 +247,9 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
                 {subTab === 'flows' && (
                   <ArchitectureReviewFlowsSection
                     flows={report?.flows ?? []}
+                    hasReport={Boolean(report)}
                     generatingReport={entry.generatingReport}
+                    onGenerateAi={() => void generateAiReport()}
                     onOpenFile={openFileAtLine}
                   />
                 )}
@@ -270,7 +261,9 @@ export default function ArchitectureReviewPanel(): React.JSX.Element {
                     scope={snapshot.scope}
                     summary={report?.summary}
                     findings={report?.findings ?? []}
+                    hasReport={Boolean(report)}
                     generatingReport={entry.generatingReport}
+                    onGenerateAi={() => void generateAiReport()}
                     onOpenFile={openFileAtLine}
                   />
                 )}

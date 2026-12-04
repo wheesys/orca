@@ -53,7 +53,13 @@ export async function runGenerationRequest(input: {
   const params = {
     ...input.params,
     backslash: commandBackslashMode(input.target),
-    toolFree: input.operation === 'dictation-cleanup' || input.operation === 'architecture-review'
+    toolFree: input.operation === 'dictation-cleanup' || input.operation === 'architecture-review',
+    ...(input.operation === 'architecture-review'
+      ? {
+          isolatedSystemPrompt:
+            'You are a concise software architecture reviewer. Follow the user prompt strictly and return ONLY valid JSON.'
+        }
+      : {})
   }
   const prompt =
     input.operation === 'conversation-name'

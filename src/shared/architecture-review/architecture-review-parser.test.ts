@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { formatGlobalScanDigest } from './architecture-review-global-prompt'
 import { buildArchitectureImpactMap, buildFocusedFileMap } from './architecture-review-map'
 import {
   buildFlowMermaidDiagram,
@@ -289,46 +290,47 @@ describe('Mermaid builders', () => {
     expect(prompt).toContain('"conclusion": {')
   })
 
-  it('frames global-scan prompts with module, cycle, hotspot, and digest sections', () => {
+  it('frames global-scan prompts with module, cycle, hotspot, and digest sections without duplication', () => {
+    const globalScan = {
+      totalFiles: 120,
+      scannedCodeFiles: 80,
+      totalModules: 6,
+      totalLines: 5400,
+      truncated: false,
+      manifests: ['package.json'],
+      entrypoints: ['src/main/index.ts'],
+      modules: [
+        {
+          id: 'main/ipc',
+          fileCount: 12,
+          totalLines: 900,
+          fanIn: 8,
+          fanOut: 14,
+          upstreamModules: ['shared/contracts'],
+          downstreamModules: ['renderer/panel'],
+          keyFiles: [{ path: 'src/main/ipc/router.ts', lines: 120, exportCount: 4, fanIn: 8 }]
+        }
+      ],
+      moduleEdges: [{ fromModule: 'main/ipc', toModule: 'shared/contracts', count: 5 }],
+      cycles: [['main/ipc', 'shared/contracts', 'main/ipc']],
+      hotspots: [
+        {
+          path: 'src/main/ipc/router.ts',
+          moduleId: 'main/ipc',
+          lines: 120,
+          fanIn: 8,
+          fanOut: 14,
+          reason: 'high-coupling' as const
+        }
+      ]
+    }
     const prompt = buildArchitectureReviewPrompt(
       {
         ...SAMPLE_SNAPSHOT,
         scope: 'global',
         changedFiles: [],
-        globalScan: {
-          totalFiles: 120,
-          scannedCodeFiles: 80,
-          totalModules: 6,
-          totalLines: 5400,
-          truncated: false,
-          manifests: ['package.json'],
-          entrypoints: ['src/main/index.ts'],
-          modules: [
-            {
-              id: 'main/ipc',
-              fileCount: 12,
-              totalLines: 900,
-              fanIn: 8,
-              fanOut: 14,
-              upstreamModules: ['shared/contracts'],
-              downstreamModules: ['renderer/panel'],
-              keyFiles: [{ path: 'src/main/ipc/router.ts', lines: 120, exportCount: 4, fanIn: 8 }]
-            }
-          ],
-          moduleEdges: [{ fromModule: 'main/ipc', toModule: 'shared/contracts', count: 5 }],
-          cycles: [['main/ipc', 'shared/contracts', 'main/ipc']],
-          hotspots: [
-            {
-              path: 'src/main/ipc/router.ts',
-              moduleId: 'main/ipc',
-              lines: 120,
-              fanIn: 8,
-              fanOut: 14,
-              reason: 'high-coupling'
-            }
-          ]
-        },
-        diffPatch: 'Stats: totalFiles=120'
+        globalScan,
+        diffPatch: formatGlobalScanDigest(globalScan, [])
       },
       undefined,
       'zh'
@@ -337,6 +339,8 @@ describe('Mermaid builders', () => {
     expect(prompt).toContain('main/ipc -> shared/contracts -> main/ipc')
     expect(prompt).toContain('[high-coupling] src/main/ipc/router.ts')
     expect(prompt).toContain('Stats: totalFiles=120')
+    expect(prompt).not.toContain('Top modules:')
+    expect(prompt).not.toContain('Top hotspots:')
   })
 })
 

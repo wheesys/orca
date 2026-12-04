@@ -31339,6 +31339,14 @@
       "hotspotHighCoupling": "Hohe Kopplung",
       "fileMetric": "{{lines}}Z · ein {{fanIn}}",
       "hotspotMetric": "{{lines}}Z · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "KI-Tiefenanalyse",
+      "description": "Statischer Scan ist bereit (0 Tokens). KI bei Bedarf für Zusammenfassung, Ablaufdiagramme und Prüfergebnisse starten.",
+      "cta": "KI-Analyse starten",
+      "regenerate": "KI-Analyse neu generieren",
+      "flowsEmptyHint": "Starten Sie die KI-Analyse, um Ablaufdiagramme für diesen Scan zu erzeugen.",
+      "findingsEmptyHint": "Starten Sie die KI-Analyse, um Architektur-Prüfpunkte für diesen Scan zu erzeugen."
     }
   }
 }

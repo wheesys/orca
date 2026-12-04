@@ -182,21 +182,10 @@ export function useArchitectureReviewState() {
       }
 
       const snapshot = snapshotResult.snapshot
-      if (isEmptyArchitectureSnapshot(snapshot)) {
-        patchArchitectureReviewEntry(targetKey, {
-          baseRef: snapshot.baseRef,
-          snapshot,
-          report: null,
-          agentLabel: undefined,
-          collectingSnapshot: false,
-          generatingReport: false,
-          snapshotError: null,
-          reviewError: null
-        })
-        return
-      }
-
-      const fingerprintChanged = prevFingerprint !== snapshot.fingerprint || languageChanged
+      const fingerprintChanged =
+        prevFingerprint !== snapshot.fingerprint ||
+        languageChanged ||
+        isEmptyArchitectureSnapshot(snapshot)
       patchArchitectureReviewEntry(targetKey, {
         baseRef: snapshot.baseRef,
         snapshot,
@@ -204,39 +193,61 @@ export function useArchitectureReviewState() {
           ? { report: null, reportLanguage: undefined, agentLabel: undefined }
           : {}),
         collectingSnapshot: false,
-        generatingReport: true,
+        generatingReport: false,
         snapshotError: null,
         reviewError: null
       })
-
-      const reviewResult = await window.api.git.generateArchitectureReview({
-        worktreePath,
-        ...(repoId ? { repoId } : {}),
-        snapshot,
-        language: uiLocale
-      })
-
-      if (requestSeqRef.current !== seq) {
-        return
-      }
-      if (!reviewResult.success) {
-        patchArchitectureReviewEntry(targetKey, {
-          generatingReport: false,
-          reviewError: reviewResult.canceled ? null : formatArchitectureReviewError(t, reviewResult)
-        })
-        return
-      }
-
-      patchArchitectureReviewEntry(targetKey, {
-        report: reviewResult.report,
-        reportLanguage: uiLocale,
-        agentLabel: reviewResult.agentLabel,
-        generatingReport: false,
-        reviewError: null
-      })
     },
-    [isFolder, isLocalGitWorkspace, isLocalWorkspace, repoId, t, uiLocale, worktreeId, worktreePath]
+    [isFolder, isLocalGitWorkspace, isLocalWorkspace, t, uiLocale, worktreeId, worktreePath]
   )
+
+  const generateAiReport = useCallback(async () => {
+    if (!worktreeId || !worktreePath || !isLocalWorkspace) {
+      return
+    }
+    const store = getArchitectureReviewStoreSnapshot()
+    const targetMode: ArchitectureReviewMode =
+      store.modeByWorktree[worktreeId] ?? (isFolder ? 'global' : 'workspace')
+    const targetKey = architectureReviewCacheKey(worktreeId, targetMode)
+    const current = store.entryByKey[targetKey] ?? EMPTY_ENTRY
+    const snapshot = current.snapshot
+    if (!snapshot || isEmptyArchitectureSnapshot(snapshot)) {
+      return
+    }
+
+    const seq = requestSeqRef.current + 1
+    requestSeqRef.current = seq
+    patchArchitectureReviewEntry(targetKey, {
+      generatingReport: true,
+      reviewError: null
+    })
+
+    const reviewResult = await window.api.git.generateArchitectureReview({
+      worktreePath,
+      ...(repoId ? { repoId } : {}),
+      snapshot,
+      language: uiLocale
+    })
+
+    if (requestSeqRef.current !== seq) {
+      return
+    }
+    if (!reviewResult.success) {
+      patchArchitectureReviewEntry(targetKey, {
+        generatingReport: false,
+        reviewError: reviewResult.canceled ? null : formatArchitectureReviewError(t, reviewResult)
+      })
+      return
+    }
+
+    patchArchitectureReviewEntry(targetKey, {
+      report: reviewResult.report,
+      reportLanguage: uiLocale,
+      agentLabel: reviewResult.agentLabel,
+      generatingReport: false,
+      reviewError: null
+    })
+  }, [isFolder, isLocalWorkspace, repoId, t, uiLocale, worktreeId, worktreePath])
 
   const openFileAtLine = useCallback(
     (relativePath: string, line?: number) =>
@@ -268,6 +279,7 @@ export function useArchitectureReviewState() {
     entry,
     setBaseRef,
     refresh,
+    generateAiReport,
     cancel,
     openFileAtLine,
     openFileDiff

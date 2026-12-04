@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Check, Copy, Loader2, Send, ShieldAlert } from 'lucide-react'
+import { Check, Copy, Loader2, Send, ShieldAlert, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { formatArchitectureFindingsPrompt } from '../../../../../shared/architecture-review/architecture-review-prompt'
 import type {
@@ -29,7 +29,9 @@ type ArchitectureReviewFindingsSectionProps = {
   scope?: ArchitectureReviewScope
   summary?: string
   findings: readonly ArchitectureReviewFinding[]
+  hasReport: boolean
   generatingReport: boolean
+  onGenerateAi: () => void
   onOpenFile: (relativePath: string, line?: number) => void
 }
 
@@ -48,7 +50,9 @@ export function ArchitectureReviewFindingsSection({
   scope,
   summary,
   findings,
+  hasReport,
   generatingReport,
+  onGenerateAi,
   onOpenFile
 }: ArchitectureReviewFindingsSectionProps): React.JSX.Element {
   const t = useTranslate()
@@ -117,6 +121,23 @@ export function ArchitectureReviewFindingsSection({
             'Reviewing architectural risks and contracts...'
           )}
         </span>
+      </div>
+    )
+  }
+
+  if (!hasReport) {
+    return (
+      <div className="flex flex-col items-start gap-2.5 rounded-lg border border-border bg-card p-3">
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'architectureReview.aiCard.findingsEmptyHint',
+            'Run AI analysis to generate architectural risk findings for this scan.'
+          )}
+        </p>
+        <Button type="button" variant="secondary" size="toolbar" onClick={onGenerateAi}>
+          <Sparkles className="size-3" />
+          <span>{t('architectureReview.aiCard.cta', 'Run AI Analysis')}</span>
+        </Button>
       </div>
     )
   }

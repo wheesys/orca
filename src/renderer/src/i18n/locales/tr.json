@@ -31761,6 +31761,14 @@
       "hotspotHighCoupling": "Yüksek bağlılık",
       "fileMetric": "{{lines}} satır · giriş {{fanIn}}",
       "hotspotMetric": "{{lines}} satır · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "AI Derin Analiz",
+      "description": "Statik tarama hazır (0 token). Özet, akış diyagramları ve inceleme bulguları için isteğe bağlı olarak AI analizini çalıştırın.",
+      "cta": "AI Analizini Çalıştır",
+      "regenerate": "AI analizini yeniden oluştur",
+      "flowsEmptyHint": "Bu tarama için yürütme akış diyagramları oluşturmak üzere AI analizini çalıştırın.",
+      "findingsEmptyHint": "Bu tarama için mimari risk bulguları oluşturmak üzere AI analizini çalıştırın."
     }
   }
 }

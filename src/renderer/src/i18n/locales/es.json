@@ -31844,6 +31844,14 @@
       "hotspotHighCoupling": "Alto acoplamiento",
       "fileMetric": "{{lines}}L · ent {{fanIn}}",
       "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "Análisis profundo con IA",
+      "description": "El escaneo estático está listo (0 tokens). Ejecuta la IA bajo demanda para generar el resumen, diagramas de flujo y hallazgos.",
+      "cta": "Ejecutar análisis IA",
+      "regenerate": "Regenerar análisis IA",
+      "flowsEmptyHint": "Ejecuta el análisis de IA para generar diagramas de flujo de ejecución.",
+      "findingsEmptyHint": "Ejecuta el análisis de IA para generar hallazgos de riesgo arquitectónico."
     }
   }
 }

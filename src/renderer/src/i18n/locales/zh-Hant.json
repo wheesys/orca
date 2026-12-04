@@ -30934,6 +30934,14 @@
       "hotspotHighCoupling": "高耦合",
       "fileMetric": "{{lines}}行 · 入 {{fanIn}}",
       "hotspotMetric": "{{lines}}行 · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "AI 深度分析",
+      "description": "靜態掃描已完成（0 Token）。按需執行 AI 產生架構結論、流轉流程圖與審查建議。",
+      "cta": "開始 AI 分析",
+      "regenerate": "重新產生 AI 分析",
+      "flowsEmptyHint": "執行 AI 分析以產生本次掃描的執行流轉流程圖。",
+      "findingsEmptyHint": "執行 AI 分析以產生本次掃描的架構風險與審查建議。"
     }
   }
 }

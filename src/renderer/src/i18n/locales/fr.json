@@ -31834,6 +31834,14 @@
       "hotspotHighCoupling": "Fort couplage",
       "fileMetric": "{{lines}}L · ent {{fanIn}}",
       "hotspotMetric": "{{lines}}L · {{fanIn}}/{{fanOut}}"
+    },
+    "aiCard": {
+      "title": "Analyse approfondie IA",
+      "description": "L'analyse statique est prête (0 jeton). Lancez l'IA à la demande pour obtenir le résumé, les diagrammes de flux et les points de revue.",
+      "cta": "Lancer l'analyse IA",
+      "regenerate": "Régénérer l'analyse IA",
+      "flowsEmptyHint": "Lancez l'analyse IA pour générer les diagrammes de flux d'exécution.",
+      "findingsEmptyHint": "Lancez l'analyse IA pour générer les points de vigilance architecturale."
     }
   }
 }

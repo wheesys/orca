@@ -41,16 +41,36 @@ export function buildPrimaryCommitMessageAgentSpecs({
       binary: 'claude',
       // Claude -p accepts large prompts on stdin when no positional prompt is supplied.
       promptDelivery: 'stdin',
-      buildArgs: ({ model, thinkingLevel, strictMcp, legacyToolPolicy, toolFree, userArgs }) => [
-        '-p',
-        '--output-format',
-        'text',
-        '--model',
+      buildArgs: ({
         model,
-        ...claudeTextGenerationToolArgs({ strictMcp, legacyToolPolicy, toolFree }),
-        ...(thinkingLevel ? ['--effort', thinkingLevel] : []),
-        ...claudeBackgroundArgs(strictMcp, userArgs)
-      ],
+        thinkingLevel,
+        strictMcp,
+        legacyToolPolicy,
+        toolFree,
+        isolatedSystemPrompt,
+        userArgs
+      }) => {
+        const hasSystemPrompt = Boolean(
+          userArgs?.some((a) => a === '--system-prompt' || a.startsWith('--system-prompt='))
+        )
+        const hasSettingSources = Boolean(
+          userArgs?.some((a) => a === '--setting-sources' || a.startsWith('--setting-sources='))
+        )
+        return [
+          '-p',
+          '--output-format',
+          'text',
+          '--model',
+          model,
+          ...claudeTextGenerationToolArgs({ strictMcp, legacyToolPolicy, toolFree }),
+          ...(thinkingLevel ? ['--effort', thinkingLevel] : []),
+          ...(isolatedSystemPrompt && !hasSystemPrompt
+            ? ['--system-prompt', isolatedSystemPrompt]
+            : []),
+          ...(isolatedSystemPrompt && !hasSettingSources ? ['--setting-sources', 'user'] : []),
+          ...claudeBackgroundArgs(strictMcp, userArgs)
+        ]
+      },
       singletonOptions: [['--model']],
       modelSource: 'dynamic',
       // list_models reads the picker without a listing subcommand; older CLIs exit 0 with control errors, retaining fallback models.

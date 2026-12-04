@@ -54,14 +54,14 @@ export function buildArchitectureReviewPrompt(
 
   const upstreamLines = snapshot.upstreamEdges
     .filter((edge) => isBusinessCodeImport(edge.kind, edge.target))
-    .slice(0, 35)
+    .slice(0, 25)
     .map((edge) => `- ${edge.fromFile} -> ${edge.resolvedPath ?? edge.target} (${edge.kind})`)
 
   const downstreamLines = snapshot.downstreamRefs
-    .slice(0, 45)
+    .slice(0, 30)
     .map(
       (ref) =>
-        `- ${ref.referencedByFile}:${ref.line} references ${ref.targetFile} via \`${ref.symbolOrPath}\`: ${ref.matchedText.trim().slice(0, 140)}`
+        `- ${ref.referencedByFile}:${ref.line} references ${ref.targetFile} via \`${ref.symbolOrPath}\`: ${ref.matchedText.trim().slice(0, 100)}`
     )
 
   const patch =
@@ -192,6 +192,7 @@ export function buildArchitectureReviewPrompt(
     '- `category` in findings must be one of: "architecture", "data-flow", "compatibility", "performance", "missing-update", "security".',
     '- Always cite real relative file paths and positive integer line numbers grounded in the context/diff below; omit `file`/`line` if unsure rather than inventing them.',
     '- Keep flows focused on the actual newly added or changed execution paths (3 to 8 nodes per flow).',
+    '- Keep the JSON concise: at most 2-3 flows (3-6 nodes each), at most 6 high-signal findings, and at most 8 impactNotes.',
     '- Do NOT report findings about Git working-tree or tracking status (such as untracked files, unstaged/uncommitted changes, or reminders to run git add / git commit); focus strictly on code architecture, contracts, data flow, bugs, performance, and security.',
     '',
     ...branchContextLines,
